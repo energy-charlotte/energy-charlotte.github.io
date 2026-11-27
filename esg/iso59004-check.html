@@ -178,6 +178,7 @@ footer{text-align:center;font-size:.75rem;color:var(--gray);padding:18px 10px 8p
       <div><label class="f">參與討論人員（部門）</label><input type="text" id="c-team" placeholder="例：廠務、採購、研發、品保、業務"></div>
     </div>
     <h3>評分方式（0–4 成熟度，參考 BS 8001 五階成熟度概念）</h3>
+    <p class="hint">總分換算：80% 以上＝優（持續改善）｜60–79%＝良（制度化）｜40–59%＝可（局部推行）｜20–39%＝待加強（萌芽期）｜未滿 20%＝差（未起步）。</p>
     <table>
       <tr><th style="width:70px">分數</th><th style="width:110px">等級</th><th>判斷方式</th></tr>
       <tr><td>0</td><td>未開始</td><td>尚未意識到或沒有任何作法</td></tr>
@@ -326,11 +327,11 @@ const G=[
 ];
 
 const LV=[
- {min:0,n:"第 0 級｜未起步",c:"#c0392b",bg:"#fdeceb",d:"循環經濟尚未納入營運考量。建議先完成機會盤點，挑一項最有感的資源（通常是下腳料或包材）做試點。"},
- {min:20,n:"第 1 級｜萌芽期",c:"#b7791f",bg:"#fdf3e0",d:"已有零星作法，但缺乏系統性盤點與紀錄。建議先建立物料流與汰換熱點清單，讓問題被看見。"},
- {min:40,n:"第 2 級｜局部推行",c:"#1e5f8a",bg:"#e7f1f8",d:"部分面向已有成果。下一步是把有效作法寫入程序與採購規格，並設定可追蹤的循環指標。"},
- {min:60,n:"第 3 級｜制度化",c:"#1a7a4f",bg:"#e8f5ee",d:"循環作法已制度化。建議往商業模式與價值鏈合作延伸，並整理佐證資料，評估是否接受 ISO 59004 第三方查核。"},
- {min:80,n:"第 4 級｜持續改善",c:"#0e5537",bg:"#d4ede0",d:"循環經濟已融入經營。可對外揭露循環績效（參考 ISO 59020），並作為品牌與客戶溝通的差異化優勢。"}
+ {min:0,g:"差",n:"第 0 級｜未起步",c:"#c0392b",bg:"#fdeceb",d:"循環經濟尚未納入營運考量。建議先完成機會盤點，挑一項最有感的資源（通常是下腳料或包材）做試點。"},
+ {min:20,g:"待加強",n:"第 1 級｜萌芽期",c:"#b7791f",bg:"#fdf3e0",d:"已有零星作法，但缺乏系統性盤點與紀錄。建議先建立物料流與汰換熱點清單，讓問題被看見。"},
+ {min:40,g:"可",n:"第 2 級｜局部推行",c:"#1e5f8a",bg:"#e7f1f8",d:"部分面向已有成果。下一步是把有效作法寫入程序與採購規格，並設定可追蹤的循環指標。"},
+ {min:60,g:"良",n:"第 3 級｜制度化",c:"#1a7a4f",bg:"#e8f5ee",d:"循環作法已制度化。建議往商業模式與價值鏈合作延伸，並整理佐證資料，評估是否接受 ISO 59004 第三方查核。"},
+ {min:80,g:"優",n:"第 4 級｜持續改善",c:"#0e5537",bg:"#d4ede0",d:"循環經濟已融入經營。可對外揭露循環績效（參考 ISO 59020），並作為品牌與客戶溝通的差異化優勢。"}
 ];
 const OPTS=[[0,"0 未開始"],[1,"1 起步"],[2,"2 局部推行"],[3,"3 制度化"],[4,"4 持續改善"],["na","N/A"]];
 
@@ -433,7 +434,9 @@ function buildReport(){
   let h=`<h2>${esc(comp)}｜循環經濟成熟度</h2>${meta?`<p class="hint">${meta}</p>`:''}`;
   if(!c.tot.n){$('repOut').innerHTML=h+`<div class="result amber">尚未作答。請先到「② 五大面向自評」完成評分。</div>`;return;}
   const lv=lvOf(c.tot.pct);
-  h+=`<div class="big" style="margin:8px 0"><div class="score">${c.tot.pct}%</div><div><span class="level" style="background:${lv.bg};color:${lv.c}">${lv.n}</span><div class="hint" style="margin-top:4px">已評 ${c.tot.n} / ${Q.length} 題（N/A 與未作答不計分）</div></div></div>
+  h+=`<div class="big" style="margin:8px 0"><div class="score">${c.tot.pct}%</div><div><span class="level" style="background:${lv.bg};color:${lv.c}">${lv.g}｜${lv.n}</span><div class="hint" style="margin-top:4px">已評 ${c.tot.n} / ${Q.length} 題（N/A 與未作答不計分）｜平均每題 ${(c.tot.s/c.tot.n).toFixed(1)} 分</div></div></div>
+  <p class="hint">分數代表成熟度，不是考試分數：3 分＝已制度化，4 分＝持續改善並可對外佐證。60% 以上即代表多數項目已制度化（良）；80% 以上需多數項目可對外佐證（優）。</p>
+  <table style="max-width:520px"><tr><th>分數</th><th>等級</th><th>意義</th></tr>${[...LV].reverse().map(x=>`<tr${x===lv?' style="background:'+x.bg+';font-weight:700"':''}><td>${x.min}%${x.min===80?'以上':'–'+(x.min+19)+'%'}</td><td>${x.g}</td><td>${x.n.split('｜')[1]}</td></tr>`).join('')}</table>
   <div class="result">${lv.d}</div>`;
 
   h+=`<div class="chartwrap"><div>${radarSVG(c)}</div><div><h3>五大面向得分</h3>${DIM.map(d=>barRow(d.n,c.by[d.k].pct,d.c)).join('')}
@@ -474,7 +477,7 @@ function buildReport(){
   h+=`</table><p class="src">架構依 ISO 59004:2024 六大原則與第 7 章實施指引，參考 BSI Taiwan ISO 59004 課程內容整理；本結果為內部自我檢核，不代表符合性查核結論。</p>`;
 
   $('repOut').innerHTML=h;
-  window.lastCalc={comp,pct:c.tot.pct,lv:lv.n,by:Object.fromEntries(DIM.map(d=>[d.n,c.by[d.k].pct])),gov:c.gov.pct,gaps:gaps.map(q=>q.id).join('、'),opps:ops.map(o=>o.res).filter(Boolean).join('、')};
+  window.lastCalc={comp,pct:c.tot.pct,lv:lv.g+"｜"+lv.n,by:Object.fromEntries(DIM.map(d=>[d.n,c.by[d.k].pct])),gov:c.gov.pct,gaps:gaps.map(q=>q.id).join('、'),opps:ops.map(o=>o.res).filter(Boolean).join('、')};
 }
 function scoreTxt(v){return v===undefined?'':(v==='na'?'N/A':v);}
 function discRow(q){return `<tr><td>${q.id}</td><td><b>${q.t}</b><br><span class="hint">${q.d}</span></td><td style="text-align:center">${scoreTxt(ans[q.id])}</td><td>${esc(notes[q.id]||'')}</td><td></td><td></td><td></td></tr>`;}
