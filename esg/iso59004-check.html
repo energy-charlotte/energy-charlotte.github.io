@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ISO 59004 循環經濟五大面向自評｜Charlotte Chang 張雅雯</title>
+<meta name="description" content="依 ISO 59004:2024 循環經濟六大原則，從產品與設備、材料、包裝、採購、商業模式五大面向進行內部自我檢核，產出雷達圖、優先改善清單與現場規劃討論表。">
+<style>
+:root{
+  --green:#1a7a4f; --green-dark:#0e5537; --green-light:#e8f5ee;
+  --blue:#1e5f8a; --blue-light:#e7f1f8;
+  --amber:#b7791f; --amber-light:#fdf3e0;
+  --purple:#6b46a8; --purple-light:#f0eaf8;
+  --red:#c0392b; --red-light:#fdeceb;
+  --teal:#13807a; --teal-light:#e3f4f3;
+  --ink:#1f2d3d; --gray:#6b7a8d; --line:#dde5ec; --bg:#f4f7f9; --card:#fff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.6}
+header{background:linear-gradient(135deg,var(--green-dark),var(--teal));color:#fff;padding:14px 16px;position:sticky;top:0;z-index:50;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+header h1{font-size:1.15rem}
+header .sub{font-size:.72rem;opacity:.88;margin-top:2px}
+header a.home{color:#fff;font-size:.78rem;text-decoration:none;opacity:.9;white-space:nowrap}
+nav{display:flex;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:58px;z-index:49;overflow-x:auto}
+nav button{flex:1;min-width:92px;padding:11px 6px;border:none;background:none;font-size:.88rem;font-family:inherit;color:var(--gray);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
+nav button.active{color:var(--green);border-bottom-color:var(--green);font-weight:700}
+main{max-width:1000px;margin:0 auto;padding:14px 12px 80px}
+.page{display:none}.page.active{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:12px}
+.card h2{font-size:1.02rem;color:var(--green);margin-bottom:8px}
+.card h3{font-size:.94rem;margin:14px 0 6px}
+.hint{font-size:.8rem;color:var(--gray)}
+input,select,textarea{padding:8px;border:1px solid var(--line);border-radius:7px;font-family:inherit;font-size:.88rem;background:#fff;width:100%}
+textarea{resize:vertical;min-height:38px}
+label.f{display:block;font-size:.78rem;color:var(--gray);margin:8px 0 3px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:640px){.grid2,.grid3{grid-template-columns:1fr}}
+.btn{display:inline-block;padding:9px 16px;border:none;border-radius:8px;font-family:inherit;font-size:.9rem;cursor:pointer;background:var(--green);color:#fff;text-decoration:none}
+.btn.sec{background:#fff;color:var(--green);border:1px solid var(--green)}
+.btn.warn{background:#fff;color:var(--red);border:1px solid var(--red)}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+table{width:100%;border-collapse:collapse;font-size:.8rem;margin:6px 0}
+th,td{border:1px solid var(--line);padding:6px 7px;text-align:left;vertical-align:top}
+th{background:var(--green-light);font-weight:700}
+/* 五大面向卡片 */
+.dimgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:8px}
+@media(max-width:760px){.dimgrid{grid-template-columns:1fr 1fr}}
+.dimc{border-radius:9px;padding:10px;color:#fff;font-size:.8rem;line-height:1.45}
+.dimc b{display:block;font-size:.95rem;margin-bottom:3px}
+.dimc span{opacity:.9;font-size:.72rem}
+/* 題目 */
+.dimHead{display:flex;align-items:center;gap:8px;margin:18px 0 8px;flex-wrap:wrap}
+.dimHead .b{font-weight:800;color:#fff;border-radius:8px;padding:3px 10px}
+.dimHead .n{font-weight:700}
+.dimHead .k{font-size:.76rem;color:var(--gray)}
+.q{border:1px solid var(--line);border-radius:9px;padding:10px 12px;margin-bottom:8px;background:#fff}
+.q .code{display:inline-block;font-size:.72rem;font-weight:700;color:#fff;border-radius:5px;padding:1px 7px;margin-right:6px}
+.q .t{font-weight:700;font-size:.9rem}
+.q .d{font-size:.8rem;color:#3d4b5c;margin:3px 0 4px}
+.q .ex{font-size:.74rem;color:var(--gray);margin-bottom:7px}
+.tag{display:inline-block;font-size:.68rem;border-radius:10px;padding:0 7px;margin-left:4px;border:1px solid var(--line);color:var(--gray);background:#fafbfc;vertical-align:middle}
+.tag.p{border-color:#b9d8c8;color:var(--green-dark);background:var(--green-light)}
+.tag.r{border-color:#bcd3e4;color:var(--blue);background:var(--blue-light)}
+.opts{display:flex;gap:5px;flex-wrap:wrap}
+.opts label{flex:1;min-width:92px;border:1px solid var(--line);border-radius:7px;padding:5px 7px;font-size:.76rem;cursor:pointer;display:flex;gap:5px;align-items:center;line-height:1.3}
+.opts input{width:auto;accent-color:var(--green)}
+.opts label.on{border-color:var(--green);background:var(--green-light);font-weight:700}
+.opts label.na.on{border-color:var(--gray);background:#eef1f4}
+.note{margin-top:7px;font-size:.8rem;min-height:34px}
+.prog{font-size:.8rem;color:var(--gray);text-align:right;margin-top:6px}
+.bar{height:14px;border-radius:7px;background:#e8edf2;overflow:hidden;margin:3px 0 8px}
+.bar>div{height:100%}
+.brow{display:grid;grid-template-columns:120px 1fr 60px;gap:8px;align-items:center;font-size:.84rem}
+.brow .bar{margin:4px 0}
+.big{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.score{font-size:2.2rem;font-weight:800;color:var(--green)}
+.level{display:inline-block;padding:3px 10px;border-radius:12px;font-size:.82rem;font-weight:700}
+.result{border-left:4px solid var(--green);background:var(--green-light);padding:10px 12px;border-radius:0 8px 8px 0;margin:10px 0;font-size:.88rem}
+.result.amber{border-color:var(--amber);background:var(--amber-light)}
+.gap{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-bottom:6px;font-size:.84rem;background:#fff}
+.gap b{color:var(--red)}
+.gap .fx{color:var(--green-dark);margin-top:3px}
+.chartwrap{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:center}
+@media(max-width:700px){.chartwrap{grid-template-columns:1fr}}
+.opp{border:1px solid var(--line);border-radius:9px;padding:10px 12px;margin-bottom:10px;background:#fff}
+.opp .h{font-weight:700;color:var(--teal);margin-bottom:4px}
+.steps4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0}
+@media(max-width:640px){.steps4{grid-template-columns:1fr 1fr}}
+.steps4 div{background:var(--teal-light);border-radius:8px;padding:8px;font-size:.78rem}
+.steps4 b{display:block;color:var(--teal)}
+details{border:1px solid var(--line);border-radius:9px;margin-bottom:8px;background:#fff}
+summary{padding:11px 12px;cursor:pointer;font-weight:700;font-size:.9rem;list-style:none;display:flex;justify-content:space-between}
+summary::after{content:"＋";color:var(--gray)}
+details[open] summary::after{content:"－"}
+details .body{padding:0 12px 12px;font-size:.86rem}
+ul.tight{padding-left:18px}ul.tight li{margin-bottom:4px}
+.src{font-size:.72rem;color:var(--gray);margin-top:8px;border-top:1px dashed var(--line);padding-top:6px}
+.src a,.body a{color:var(--blue);word-break:break-all}
+footer{text-align:center;font-size:.75rem;color:var(--gray);padding:18px 10px 8px}
+.disc td.w{min-width:110px}
+.disc td{height:34px}
+.printOnly{display:none}
+@media print{
+  header,nav,.btnrow,footer,.noprint,.lead-box{display:none!important}
+  body{background:#fff;font-size:12px}
+  main{padding:0;max-width:none}
+  .page{display:none}.page.active{display:block}
+  .card{border:none;padding:0 0 8px}
+  .printOnly{display:block}
+  table{font-size:10.5px}
+  .disc tr{page-break-inside:avoid}
+  .pb{page-break-before:always}
+}
+.lead-box{margin-top:14px;border:1px solid var(--green);background:var(--green-light);border-radius:10px;padding:16px}
+.lead-title{font-size:1rem;font-weight:700;color:var(--green);margin-bottom:4px}
+.lead-sub{font-size:.8rem;color:var(--gray);line-height:1.6;margin-bottom:12px}
+.lead-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+@media(max-width:560px){.lead-grid{grid-template-columns:1fr}}
+.lead-consent{display:flex;align-items:flex-start;gap:7px;font-size:.76rem;color:var(--gray);line-height:1.5;margin-bottom:11px;cursor:pointer}
+.lead-consent input{margin-top:2px;width:14px;height:14px;flex-shrink:0;accent-color:var(--green)}
+.lead-msg{font-size:.82rem;margin-top:9px;text-align:center;line-height:1.5}
+.lead-msg.ok{color:var(--green);font-weight:700}
+.lead-msg.err{color:var(--red)}
+</style>
+</head>
+<body>
+<header>
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+    <h1>ISO 59004 循環經濟五大面向自評</h1><a class="home" href="../index.html">← 回首頁</a>
+  </div>
+  <div class="sub">依 ISO 59004:2024 六大原則・參考 BSI Taiwan ISO 59004 課程架構整理｜內部自我檢核與現場規劃討論用</div>
+</header>
+<nav>
+  <button class="active" onclick="go('intro',this)">① 基本資料</button>
+  <button onclick="go('check',this)">② 五大面向自評</button>
+  <button onclick="go('opp',this)">③ 機會盤點</button>
+  <button onclick="go('rep',this)">④ 結果與討論表</button>
+  <button onclick="go('ref',this)">指引</button>
+</nav>
+<main>
+
+<!-- ===== ① 基本資料 ===== -->
+<section class="page active" id="p-intro">
+  <div class="card">
+    <h2>這份自評在做什麼？</h2>
+    <p class="hint">ISO 59004 是循環經濟的「詞彙、原則與實施指引」，屬指引型標準，不是驗證規範。本工具把六大原則轉成製造業看得懂的 <b>五大盤點面向 25 題＋推動機制 5 題</b>，約 15 分鐘可完成，作為內部盤點與現場規劃討論的起點。資料只存在您的瀏覽器，不會上傳。</p>
+    <div class="dimgrid" id="dimIntro"></div>
+  </div>
+  <div class="card">
+    <h2>Step 1｜公司基本資料</h2>
+    <div class="grid2">
+      <div><label class="f">公司名稱</label><input type="text" id="c-name" placeholder="○○工業股份有限公司"></div>
+      <div><label class="f">產業別</label>
+        <select id="c-ind">
+          <option value="">— 請選擇 —</option>
+          <option>金屬、機械加工</option>
+          <option>電子、半導體、光電</option>
+          <option>塑膠、橡膠、化工</option>
+          <option>紡織、成衣</option>
+          <option>食品、飲料</option>
+          <option>汽機車零組件</option>
+          <option>其他製造業</option>
+          <option>服務業、通路</option>
+        </select></div>
+      <div><label class="f">評估範圍（廠區／產品線）</label><input type="text" id="c-scope" placeholder="例：仁武廠全廠／A 產品線"></div>
+      <div><label class="f">評估日期</label><input type="date" id="c-date"></div>
+      <div><label class="f">推動動機（擇主要者）</label>
+        <select id="c-driver">
+          <option value="">— 請選擇 —</option>
+          <option>品牌客戶／供應鏈要求</option>
+          <option>出口歐盟法規（ESPR、包裝法規、CBAM 等）</option>
+          <option>永續報告書／ESG 評鑑揭露</option>
+          <option>降低原物料與廢棄物處理成本</option>
+          <option>開發新商業模式或綠色產品</option>
+          <option>準備 ISO 59004 第三方查核</option>
+        </select></div>
+      <div><label class="f">參與討論人員（部門）</label><input type="text" id="c-team" placeholder="例：廠務、採購、研發、品保、業務"></div>
+    </div>
+    <h3>評分方式（0–4 成熟度，參考 BS 8001 五階成熟度概念）</h3>
+    <table>
+      <tr><th style="width:70px">分數</th><th style="width:110px">等級</th><th>判斷方式</th></tr>
+      <tr><td>0</td><td>未開始</td><td>尚未意識到或沒有任何作法</td></tr>
+      <tr><td>1</td><td>起步</td><td>有想法或零星個案，無固定作法、無紀錄</td></tr>
+      <tr><td>2</td><td>局部推行</td><td>部分產品、部門或廠區已在做，有基本紀錄</td></tr>
+      <tr><td>3</td><td>制度化</td><td>已寫入程序或規格，有負責人與指標，全面執行</td></tr>
+      <tr><td>4</td><td>持續改善</td><td>定期檢討成效、擴大應用，並可對外揭露佐證</td></tr>
+      <tr><td>N/A</td><td>不適用</td><td>與本公司營運無關，不列入計分（請於備註說明理由）</td></tr>
+    </table>
+    <div class="btnrow"><button class="btn" onclick="go('check',document.querySelectorAll('nav button')[1])">開始自評 →</button></div>
+  </div>
+</section>
+
+<!-- ===== ② 五大面向自評 ===== -->
+<section class="page" id="p-check">
+  <div class="card">
+    <h2>Step 2｜五大面向檢核</h2>
+    <p class="hint">每題選一個最符合現況的分數；「現況說明／佐證」可直接記下現場討論內容，會帶入結果頁的討論表。灰色小標籤為對應的 ISO 59004 原則與資源策略（縮小／延緩／封閉／再生）。</p>
+    <div class="prog" id="progTop"></div>
+  </div>
+  <div id="qList"></div>
+  <div class="card">
+    <div class="dimHead"><span class="b" style="background:#5b6b7d">補充</span><span class="n">推動機制（ISO 59004 第 7 章實施指引）</span><span class="k">不計入五大面向雷達圖，單獨呈現</span></div>
+    <div id="gList"></div>
+  </div>
+  <div class="btnrow">
+    <button class="btn" onclick="go('opp',document.querySelectorAll('nav button')[2])">下一步：機會盤點 →</button>
+    <button class="btn sec" onclick="go('rep',document.querySelectorAll('nav button')[3])">直接看結果</button>
+    <button class="btn warn" onclick="resetAll()">清除全部</button>
+  </div>
+</section>
+
+<!-- ===== ③ 機會盤點 ===== -->
+<section class="page" id="p-opp">
+  <div class="card">
+    <h2>Step 3｜循環機會盤點（四步驟）</h2>
+    <p class="hint">挑 1–3 項最有感的資源（例如：某種原料、下腳料、包材、設備），用四個問題把它變成具體專案。這是現場討論最重要的產出。</p>
+    <div class="steps4">
+      <div><b>1. 盤點資源流向</b>資源在哪裡？用量多少、最後去哪？</div>
+      <div><b>2. 辨識價值流失</b>哪裡過早汰換、一次性使用、被當廢棄物？</div>
+      <div><b>3. 設計循環方案</b>減量、再使用、維修、翻新、再製、回收哪一個可行？</div>
+      <div><b>4. 建立合作生態</b>需要哪些部門、供應商、客戶、回收夥伴？</div>
+    </div>
+  </div>
+  <div id="oppList"></div>
+  <div class="btnrow">
+    <button class="btn sec" onclick="addOpp()">＋ 新增一項機會</button>
+    <button class="btn" onclick="go('rep',document.querySelectorAll('nav button')[3])">產生結果與討論表 →</button>
+  </div>
+</section>
+
+<!-- ===== ④ 結果 ===== -->
+<section class="page" id="p-rep">
+  <div class="card">
+    <div class="printOnly"><h2 style="color:#000">ISO 59004 循環經濟五大面向自評結果</h2></div>
+    <div id="repOut"></div>
+    <div class="btnrow noprint">
+      <button class="btn" onclick="buildReport();window.print()">列印／另存 PDF（含現場討論表）</button>
+      <button class="btn sec" onclick="exportCSV()">下載討論表 CSV（可用 Excel 開）</button>
+    </div>
+    <div class="lead-box" id="leadBox">
+      <div class="lead-title">需要協助把討論表變成行動計畫？</div>
+      <div class="lead-sub">留下聯絡方式，顧問將於一個工作天內與您聯繫，安排現場盤點討論，協助排定循環專案優先順序與指標。</div>
+      <div class="lead-grid">
+        <input type="text" id="lead-name" placeholder="您的姓名 ＊">
+        <input type="text" id="lead-company" placeholder="公司 / 單位 ＊">
+        <input type="tel" id="lead-phone" placeholder="聯絡電話 ＊">
+        <input type="email" id="lead-email" placeholder="Email（選填）">
+      </div>
+      <label class="lead-consent">
+        <input type="checkbox" id="lead-consent">
+        <span>我同意將上述聯絡資訊與本次評估結果提供予顧問，作為後續聯繫與服務之用；個資僅用於本目的，不作其他用途。</span>
+      </label>
+      <button type="button" class="btn" id="lead-submit" onclick="submitLead()" style="width:100%">送出結果給顧問</button>
+      <div class="lead-msg" id="lead-msg"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 指引 ===== -->
+<section class="page" id="p-ref">
+  <div class="card"><h2>ISO 59004 快速指引</h2><p class="hint">給環安、廠務、採購與經營層的重點說明。</p></div>
+  <div id="refList"></div>
+</section>
+
+</main>
+<footer>
+  Charlotte Chang 張雅雯 製作｜架構依 ISO 59004:2024 六大原則與第 7 章實施指引，參考 BSI Taiwan ISO 59004 課程內容整理<br>
+  本工具為內部自我檢核用，非 BSI 或任何驗證機構之官方工具，結果不代表符合 ISO 59004 或通過查核。
+</footer>
+
+<script>
+/* ===== 六大原則與資源策略 ===== */
+const PR={P1:"系統思考",P2:"價值創造",P3:"價值共享",P4:"資源管理",P5:"資源可追溯",P6:"生態系統韌性"};
+const RS={N:"縮小",S:"延緩",C:"封閉",R:"再生"};
+
+/* ===== 五大面向 ===== */
+const DIM=[
+ {k:"A",n:"產品與設備",kw:"維修・升級・翻新・再製",c:"#1a7a4f",q:"哪些產品或設備經常汰換？能否維修、升級或延長壽命？"},
+ {k:"B",n:"材料",kw:"再使用・再生材料・回收",c:"#1e5f8a",q:"哪些材料用後仍有價值？能否重複使用或回收？"},
+ {k:"C",n:"包裝",kw:"減量・循環包裝・再使用",c:"#b7791f",q:"是否有過度包裝、一次性包材或不易回收設計？"},
+ {k:"D",n:"採購",kw:"循環採購・供應商合作",c:"#6b46a8",q:"採購時是否考慮耐用、可維修與回收條件？"},
+ {k:"E",n:"商業模式",kw:"租賃・共享・產品即服務",c:"#13807a",q:"能否以維修、租賃、共享或服務模式提高資源使用效率？"}
+];
+
+/* ===== 題庫：t 題目, d 檢核重點, ex 現場舉例, p 原則, r 策略, fix 改善建議 ===== */
+const Q=[
+ {id:"A1",s:"A",t:"汰換熱點盤點",d:"是否已列出經常汰換的產品、生產設備、模具治具與耗材，並掌握汰換數量與原因？",ex:"例：模具、刀具、馬達、空壓機、濾材、電腦設備",p:["P1"],r:["S"],fix:"建立「汰換熱點清單」：近三年汰換次數、金額、原因（磨耗／故障／技術淘汰），先挑金額前三名評估延壽方案。"},
+ {id:"A2",s:"A",t:"預防保養與延壽",d:"主要設備是否有預防保養計畫、壽命與故障紀錄，並以延長使用年限為目標？",ex:"例：保養週期表、MTBF 紀錄、狀態監測",p:["P4"],r:["S"],fix:"將關鍵設備納入預防保養與狀態監測，訂定「平均使用年限」指標，汰換前須提出延壽評估。"},
+ {id:"A3",s:"A",t:"維修／翻新／再製優先",d:"退役設備、不良品或退貨，是否先評估維修、翻新、拆用零件或再製，而非直接報廢？",ex:"例：模具修補再用、馬達重繞、退貨品整新再售",p:["P2"],r:["S"],fix:"訂定報廢前檢核流程：可維修→可翻新→可拆零件→可再製→才報廢，並記錄各途徑保留的價值金額。"},
+ {id:"A4",s:"A",t:"循環設計準則",d:"新產品或新設備開發是否納入模組化、易拆解、易維修、可升級、減少材料種類等設計準則？",ex:"例：螺絲取代膠合、標準化零件、設計審查檢核表",p:["P2","P4"],r:["N","S"],fix:"在設計審查（DR）加入循環設計檢核項目，先從一個新案試行，記錄拆解時間與材料種類數。"},
+ {id:"A5",s:"A",t:"產品與設備履歷",d:"主要產品或設備是否有序號或履歷，可追溯來源、維修紀錄與最終去向？",ex:"例：設備財產卡、序號管理、維修履歷系統",p:["P5"],r:["S","C"],fix:"從高價值設備開始建立「一機一序號」履歷，記錄購入、維修、移轉與報廢去向，為產品數位護照（DPP）預作準備。"},
+
+ {id:"B1",s:"B",t:"物料流（質量平衡）盤點",d:"是否掌握主要原物料投入量，以及產品、副產品、下腳料與廢棄物的產出量與流向？",ex:"例：月投料量 vs. 出貨量 vs. 廢棄物申報量",p:["P1","P4"],r:["N"],fix:"以一條產線試做物料流圖（投入→產品／下腳料／廢棄物），找出損耗最大的節點作為改善起點。"},
+ {id:"B2",s:"B",t:"製程減量與良率提升",d:"是否推動製程最佳化、排版優化、邊角料減量與良率提升，以降低原生料需求？",ex:"例：排版軟體、不良率改善專案、近淨形加工",p:["P4"],r:["N"],fix:"把「單位產品原料耗用量」納入生產 KPI，結合品質改善專案追蹤減量成效。"},
+ {id:"B3",s:"B",t:"再生材料使用",d:"是否評估或已使用再生料、副產品或回收料，並有品質規格與使用比例目標？",ex:"例：再生塑膠粒、回收鋼料、再生紙材",p:["P4"],r:["C"],fix:"與品保共同訂定再生料允收規格，從非外觀件或包材開始導入，設定逐年再生料比例目標。"},
+ {id:"B4",s:"B",t:"下腳料高值化與產業共生",d:"下腳料、副產品、廢水廢熱是否分類，優先廠內回用或與鄰廠／園區交換再利用，而非直接委外處理？",ex:"例：金屬屑回爐、廢溶劑再生、園區蒸汽與廢熱共享",p:["P2","P3"],r:["C"],fix:"依資源層級（再使用＞再製＞再生＞能源回收＞處置）檢視每一類廢棄物去向，並洽詢園區服務中心媒合產業共生。"},
+ {id:"B5",s:"B",t:"有害物質與避免假循環",d:"是否管控有害物質，並評估回收／再生方式是否造成高耗能、高碳排或二次污染？",ex:"例：RoHS／REACH 管控、回收製程能耗比較",p:["P6"],r:["R"],fix:"在循環方案評估表加入「能耗、碳排、有害物質」三欄，避免循環後反而更高碳或產生新污染。"},
+
+ {id:"C1",s:"C",t:"包材使用盤點",d:"是否掌握進料與出貨包材的種類、用量、成本，以及一次性包材的比例？",ex:"例：紙箱、棧板、PE 膜、緩衝材、桶槽",p:["P1"],r:["N"],fix:"彙整一年份包材採購與廢棄量，列出用量前五大包材及其一次性比例，作為減量基準。"},
+ {id:"C2",s:"C",t:"包裝減量與輕量化",d:"是否優化包裝尺寸、減少不必要的包材與緩衝材，或改用輕量化設計？",ex:"例：原箱出貨、尺寸標準化、減少纏繞膜層數",p:["P4"],r:["N"],fix:"挑出貨量最大的品項做包裝改善試點，比較改善前後的包材重量、破損率與運費。"},
+ {id:"C3",s:"C",t:"循環包裝（周轉重複使用）",d:"與供應商或客戶之間，是否使用可回收、重複使用的周轉箱、棧板、桶槽或料架？",ex:"例：塑膠周轉箱、租賃棧板、IBC 桶回收",p:["P3"],r:["S"],fix:"與往來最頻繁的 1–2 家供應商或客戶協議導入周轉箱／棧板循環，約定回收責任與清潔標準。"},
+ {id:"C4",s:"C",t:"可回收設計與再生料包材",d:"包材是否採單一材質、易分離、可回收，或使用再生料製成？",ex:"例：單一材質 PE 袋、紙製緩衝、FSC／再生紙箱",p:["P4"],r:["C"],fix:"檢視複合材質包材並改為單一材質；出口歐盟產品須留意包裝與包裝廢棄物法規（PPWR）的可回收性要求。"},
+ {id:"C5",s:"C",t:"包材回收與周轉追蹤",d:"是否建立包材逆物流回收機制，並追蹤周轉次數、回收率與破損率？",ex:"例：周轉箱編號、回收簽收單、周轉次數統計",p:["P5"],r:["C"],fix:"為循環包材編號並記錄出廠／回收，以「平均周轉次數」與「回收率」作為追蹤指標。"},
+
+ {id:"D1",s:"D",t:"全生命週期成本（TCO）採購",d:"採購設備與重要物料時，是否以購置、能耗、維修、零件、處置的總成本評估，而非只比初始價格？",ex:"例：空壓機、馬達、照明採購納入能耗與維修成本",p:["P1"],r:["S"],fix:"為金額門檻以上的資本支出建立 TCO 比較表，至少納入能耗、維修、零件與報廢處理成本。"},
+ {id:"D2",s:"D",t:"循環採購規格",d:"採購規格是否要求耐用性、可維修性、零件供應年限、再生料含量或回收條款？",ex:"例：零件保證供應 10 年、再生料比例、原廠回收條款",p:["P4"],r:["S","C"],fix:"在採購規範新增循環條款範本（耐用年限、零件供應、回收責任），先套用於設備類採購。"},
+ {id:"D3",s:"D",t:"供應商循環合作",d:"是否與供應商合作原廠維修、零件回收、包材回收、回購或共同開發循環方案？",ex:"例：碳粉匣回收、刀具重磨、溶劑回收再供應",p:["P3"],r:["S","C"],fix:"在供應商會議中盤點可回收／回購的品項，選一家供應商簽訂循環合作試行協議。"},
+ {id:"D4",s:"D",t:"供應商材料資訊",d:"是否要求供應商提供材料成分、再生料比例、來源等資訊（可參考產品循環性資料表 PCDS 概念）？",ex:"例：材料宣告、再生料證明、原產地資料",p:["P5"],r:["C"],fix:"在供應商調查表增加材料成分與再生料比例欄位，建立主要料件的材料資料庫。"},
+ {id:"D5",s:"D",t:"資源與法規風險辨識",d:"是否辨識關鍵原料斷鏈、價格波動，以及國內外法規（如歐盟 ESPR、DPP、CBAM）對採購的影響？",ex:"例：關鍵原料替代來源、法規追蹤清單",p:["P1"],r:["N"],fix:"建立關鍵原料風險清單（供應集中度、價格波動、法規影響），每半年檢視一次並評估再生料或替代料。"},
+
+ {id:"E1",s:"E",t:"延壽服務",d:"是否對客戶提供維修保養、延長保固、升級改造或整新服務，延長產品使用壽命？",ex:"例：保養合約、零件升級、整新機",p:["P2"],r:["S"],fix:"盤點已售出產品的服務機會，試推保養合約或升級套件，追蹤服務營收佔比。"},
+ {id:"E2",s:"E",t:"租賃與產品即服務",d:"是否評估以租賃、按使用量計費或「產品即服務」模式提供產品，保留產品所有權？",ex:"例：設備租賃、按產氣量／使用時數計費",p:["P2"],r:["S"],fix:"挑一項高價值、壽命長的產品，試算租賃或按使用量計費的現金流與回收方案。"},
+ {id:"E3",s:"E",t:"回收、回購與以舊換新",d:"是否建立產品使用後的回收、回購或以舊換新機制，讓產品或材料回到公司？",ex:"例：舊機折抵、客戶端廢料回收、生產者延伸責任",p:["P3"],r:["C"],fix:"設計以舊換新或回收方案，搭配 A5 履歷管理，追蹤回收率與回收品再利用比例。"},
+ {id:"E4",s:"E",t:"共享與提高使用率",d:"閒置設備、倉儲、運輸或檢測能量，是否與集團或園區夥伴共享以提高使用率？",ex:"例：共用檢測設備、共同物流、閒置設備媒合",p:["P3","P4"],r:["S"],fix:"盤點使用率低於五成的設備或空間，評估內部調撥、集團共用或對外媒合。"},
+ {id:"E5",s:"E",t:"循環價值主張",d:"是否把循環特性（再生料、可維修、可回收、低碳）轉為對客戶的價值主張或綠色產品，並評估商業效益？",ex:"例：再生料產品線、碳足跡標示、綠色採購投標",p:["P2","P3"],r:["C"],fix:"用商業模式圖（可參考 ISO 59010）檢視循環方案的客戶價值、成本與收益，挑出能回應客戶 ESG 要求的方案。"}
+];
+
+/* ===== 推動機制（ISO 59004 第 7 章）===== */
+const G=[
+ {id:"G1",t:"背景與情境評估（7.2）",d:"是否盤點客戶要求、法規趨勢、資源風險與利害關係人期待，作為推動循環經濟的依據？",fix:"彙整品牌客戶問卷、出口法規與資源風險，完成一頁式「循環經濟推動背景說明」。"},
+ {id:"G2",t:"循環願景、目的與目標（7.3）",d:"經營層是否訂定循環經濟願景或目標，並納入經營策略或永續報告書？",fix:"由經營層宣示循環目標（例：三年內再生料比例、廢棄物資源化率），並寫入年度經營計畫。"},
+ {id:"G3",t:"策略優先順序與行動計畫（7.4）",d:"是否以價值、商業、可行性、風險等標準評估各項循環提案，排定優先專案與行動計畫？",fix:"用本工具結果與機會盤點，依「效益 × 可行性」排出前三項專案，訂出負責人與時程。"},
+ {id:"G4",t:"跨部門推動與實施（7.5）",d:"是否有跨部門推動小組（廠務、採購、研發、品保、財務、業務）與外部夥伴共同執行？",fix:"成立循環經濟推動小組，明定各部門權責，每季召開一次進度會議。"},
+ {id:"G5",t:"監督、檢視與報告（7.6）",d:"是否設定循環指標（可參考 ISO 59020），定期檢視成效並調整方案？",fix:"從再生料比例、廢棄物資源化率、設備平均使用年限、包材周轉次數中選 3 項指標，按季追蹤。"}
+];
+
+const LV=[
+ {min:0,n:"第 0 級｜未起步",c:"#c0392b",bg:"#fdeceb",d:"循環經濟尚未納入營運考量。建議先完成機會盤點，挑一項最有感的資源（通常是下腳料或包材）做試點。"},
+ {min:20,n:"第 1 級｜萌芽期",c:"#b7791f",bg:"#fdf3e0",d:"已有零星作法，但缺乏系統性盤點與紀錄。建議先建立物料流與汰換熱點清單，讓問題被看見。"},
+ {min:40,n:"第 2 級｜局部推行",c:"#1e5f8a",bg:"#e7f1f8",d:"部分面向已有成果。下一步是把有效作法寫入程序與採購規格，並設定可追蹤的循環指標。"},
+ {min:60,n:"第 3 級｜制度化",c:"#1a7a4f",bg:"#e8f5ee",d:"循環作法已制度化。建議往商業模式與價值鏈合作延伸，並整理佐證資料，評估是否接受 ISO 59004 第三方查核。"},
+ {min:80,n:"第 4 級｜持續改善",c:"#0e5537",bg:"#d4ede0",d:"循環經濟已融入經營。可對外揭露循環績效（參考 ISO 59020），並作為品牌與客戶溝通的差異化優勢。"}
+];
+const OPTS=[[0,"0 未開始"],[1,"1 起步"],[2,"2 局部推行"],[3,"3 制度化"],[4,"4 持續改善"],["na","N/A"]];
+
+let ans={},notes={},opps=[];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function go(p,btn){
+  document.querySelectorAll('.page').forEach(e=>e.classList.remove('active'));
+  $('p-'+p).classList.add('active');
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+  if(btn)btn.classList.add('active');window.scrollTo(0,0);saveAll();
+  if(p==='rep')buildReport();
+}
+
+function renderIntro(){
+  $('dimIntro').innerHTML=DIM.map((d,i)=>`<div class="dimc" style="background:${d.c}"><b>0${i+1} ${d.n}</b>${d.q}<br><span>${d.kw}</span></div>`).join('');
+}
+
+function qHTML(q,color){
+  const v=ans[q.id];
+  const tags=(q.p||[]).map(p=>`<span class="tag p">${PR[p]}</span>`).join('')+(q.r||[]).map(r=>`<span class="tag r">${RS[r]}</span>`).join('');
+  return `<div class="q" id="q-${q.id}">
+   <div><span class="code" style="background:${color}">${q.id}</span><span class="t">${q.t}</span>${tags}</div>
+   <div class="d">${q.d}</div>${q.ex?`<div class="ex">${q.ex}</div>`:''}
+   <div class="opts">${OPTS.map(([val,lab])=>`<label class="${val==='na'?'na ':''}${String(v)===String(val)?'on':''}"><input type="radio" name="r-${q.id}" value="${val}" ${String(v)===String(val)?'checked':''} onchange="setAns('${q.id}','${val}')">${lab}</label>`).join('')}</div>
+   <textarea class="note" placeholder="現況說明／佐證／討論重點" oninput="notes['${q.id}']=this.value;saveAll()">${esc(notes[q.id]||'')}</textarea>
+  </div>`;
+}
+function renderQs(){
+  $('qList').innerHTML=DIM.map((d,i)=>`<div class="dimHead"><span class="b" style="background:${d.c}">0${i+1}</span><span class="n">${d.n}</span><span class="k">${d.kw}</span></div>`+
+    Q.filter(q=>q.s===d.k).map(q=>qHTML(q,d.c)).join('')).join('');
+  $('gList').innerHTML=G.map(q=>qHTML(q,'#5b6b7d')).join('');
+  updProg();
+}
+function setAns(id,val){
+  ans[id]=val==='na'?'na':Number(val);
+  document.querySelectorAll(`#q-${id} .opts label`).forEach(l=>l.classList.toggle('on',l.querySelector('input').checked));
+  updProg();saveAll();
+}
+function updProg(){
+  const all=Q.length+G.length,done=Object.keys(ans).length;
+  $('progTop').textContent=`已完成 ${done} / ${all} 題`;
+}
+
+/* ===== 機會盤點 ===== */
+function renderOpps(){
+  if(!opps.length)opps=[{}];
+  $('oppList').innerHTML=opps.map((o,i)=>`<div class="opp">
+   <div style="display:flex;justify-content:space-between"><div class="h">機會 ${i+1}</div>${opps.length>1?`<button class="btn warn" style="padding:2px 10px;font-size:.78rem" onclick="delOpp(${i})">刪除</button>`:''}</div>
+   <div class="grid2">
+    <div><label class="f">選定資源（原料／下腳料／包材／設備…）</label><input value="${esc(o.res)}" oninput="opps[${i}].res=this.value;saveAll()" placeholder="例：沖壓邊角料"></div>
+    <div><label class="f">所屬面向</label><select onchange="opps[${i}].dim=this.value;saveAll()"><option value="">—</option>${DIM.map(d=>`<option ${o.dim===d.n?'selected':''}>${d.n}</option>`).join('')}</select></div>
+    <div><label class="f">1. 資源流向（用量、去向）</label><textarea oninput="opps[${i}].flow=this.value;saveAll()" placeholder="例：每月約 8 噸，全數低價售予回收商">${esc(o.flow)}</textarea></div>
+    <div><label class="f">2. 價值流失點</label><textarea oninput="opps[${i}].loss=this.value;saveAll()" placeholder="例：排版不佳、材質混雜致售價低">${esc(o.loss)}</textarea></div>
+    <div><label class="f">3. 循環方案構想</label><textarea oninput="opps[${i}].plan=this.value;saveAll()" placeholder="例：排版優化＋分類回收給原料商回爐">${esc(o.plan)}</textarea></div>
+    <div><label class="f">4. 合作對象（內部／外部）</label><textarea oninput="opps[${i}].part=this.value;saveAll()" placeholder="例：生管、品保、鋼料供應商">${esc(o.part)}</textarea></div>
+    <div><label class="f">預期效益（成本／減量／減碳）</label><input value="${esc(o.ben)}" oninput="opps[${i}].ben=this.value;saveAll()" placeholder="例：年省 NT$60 萬、減廢 20%"></div>
+    <div class="grid2" style="gap:6px">
+      <div><label class="f">效益</label><select onchange="opps[${i}].v=this.value;saveAll()">${['','高','中','低'].map(x=>`<option ${o.v===x?'selected':''}>${x}</option>`).join('')}</select></div>
+      <div><label class="f">可行性</label><select onchange="opps[${i}].f=this.value;saveAll()">${['','高','中','低'].map(x=>`<option ${o.f===x?'selected':''}>${x}</option>`).join('')}</select></div>
+    </div>
+   </div></div>`).join('');
+}
+function addOpp(){opps.push({});renderOpps();saveAll();}
+function delOpp(i){opps.splice(i,1);renderOpps();saveAll();}
+
+/* ===== 計分 ===== */
+function calc(){
+  const agg=(list)=>{let s=0,m=0,n=0;list.forEach(q=>{const v=ans[q.id];if(v===undefined||v==='na')return;s+=v;m+=4;n++;});return {s,m,n,pct:m?Math.round(s/m*100):null};};
+  const by={};DIM.forEach(d=>by[d.k]=agg(Q.filter(q=>q.s===d.k)));
+  const pr={};Object.keys(PR).forEach(p=>pr[p]=agg(Q.filter(q=>q.p.includes(p))));
+  const rs={};Object.keys(RS).forEach(r=>rs[r]=agg(Q.filter(q=>q.r.includes(r))));
+  const tot=agg(Q),gov=agg(G);
+  return {by,pr,rs,tot,gov};
+}
+function lvOf(p){let l=LV[0];LV.forEach(x=>{if(p>=x.min)l=x;});return l;}
+
+function radarSVG(c){
+  const W=320,cx=160,cy=150,R=110,n=DIM.length;
+  const pt=(i,r)=>{const a=-Math.PI/2+i*2*Math.PI/n;return [cx+r*Math.cos(a),cy+r*Math.sin(a)];};
+  let g='';
+  [0.25,0.5,0.75,1].forEach(f=>{g+=`<polygon points="${DIM.map((d,i)=>pt(i,R*f).join(',')).join(' ')}" fill="none" stroke="#dde5ec"/>`;});
+  DIM.forEach((d,i)=>{const [x,y]=pt(i,R);g+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#dde5ec"/>`;
+    const [lx,ly]=pt(i,R+22);const v=c.by[d.k].pct;
+    g+=`<text x="${lx}" y="${ly}" text-anchor="middle" font-size="12" fill="${d.c}" font-weight="700">${d.n}</text><text x="${lx}" y="${ly+14}" text-anchor="middle" font-size="11" fill="#6b7a8d">${v==null?'—':v+'%'}</text>`;});
+  const poly=DIM.map((d,i)=>pt(i,R*((c.by[d.k].pct||0)/100)).join(',')).join(' ');
+  g+=`<polygon points="${poly}" fill="rgba(26,122,79,.22)" stroke="#1a7a4f" stroke-width="2"/>`;
+  DIM.forEach((d,i)=>{const [x,y]=pt(i,R*((c.by[d.k].pct||0)/100));g+=`<circle cx="${x}" cy="${y}" r="3.5" fill="${d.c}"/>`;});
+  return `<svg viewBox="0 0 ${W} 310" width="100%" style="max-width:360px;display:block;margin:auto" role="img" aria-label="五大面向雷達圖">${g}</svg>`;
+}
+function barRow(label,pct,color){
+  return `<div class="brow"><div>${label}</div><div class="bar"><div style="width:${pct||0}%;background:${color}"></div></div><div style="text-align:right">${pct==null?'—':pct+'%'}</div></div>`;
+}
+
+function buildReport(){
+  const c=calc();
+  const comp=$('c-name').value||'（未填公司名稱）';
+  const meta=[['產業',$('c-ind').value],['範圍',$('c-scope').value],['日期',$('c-date').value],['動機',$('c-driver').value],['參與',$('c-team').value]].filter(x=>x[1]).map(x=>`${x[0]}：${esc(x[1])}`).join('｜');
+  let h=`<h2>${esc(comp)}｜循環經濟成熟度</h2>${meta?`<p class="hint">${meta}</p>`:''}`;
+  if(!c.tot.n){$('repOut').innerHTML=h+`<div class="result amber">尚未作答。請先到「② 五大面向自評」完成評分。</div>`;return;}
+  const lv=lvOf(c.tot.pct);
+  h+=`<div class="big" style="margin:8px 0"><div class="score">${c.tot.pct}%</div><div><span class="level" style="background:${lv.bg};color:${lv.c}">${lv.n}</span><div class="hint" style="margin-top:4px">已評 ${c.tot.n} / ${Q.length} 題（N/A 與未作答不計分）</div></div></div>
+  <div class="result">${lv.d}</div>`;
+
+  h+=`<div class="chartwrap"><div>${radarSVG(c)}</div><div><h3>五大面向得分</h3>${DIM.map(d=>barRow(d.n,c.by[d.k].pct,d.c)).join('')}
+   <h3>推動機制（第 7 章）</h3>${barRow('推動機制',c.gov.pct,'#5b6b7d')}</div></div>`;
+
+  h+=`<div class="grid2"><div><h3>ISO 59004 六大原則落實度</h3>${Object.keys(PR).map(p=>barRow(PR[p],c.pr[p].pct,'#1a7a4f')).join('')}</div>
+   <div><h3>資源策略分布</h3>${Object.keys(RS).filter(r=>c.rs[r].n).map(r=>barRow(RS[r]+'資源流',c.rs[r].pct,'#1e5f8a')).join('')}
+   <p class="hint">縮小＝源頭減量；延緩＝延長使用；封閉＝回收再生回到製程；再生＝維護自然系統、避免假循環。</p></div></div>`;
+
+  // 最強與最弱面向
+  const scored=DIM.filter(d=>c.by[d.k].pct!=null).sort((a,b)=>c.by[a.k].pct-c.by[b.k].pct);
+  if(scored.length>1){const lo=scored[0],hi=scored[scored.length-1];
+    h+=`<div class="result amber"><b>優先面向：${lo.n}（${c.by[lo.k].pct}%）</b>｜相對優勢：${hi.n}（${c.by[hi.k].pct}%）。建議討論時從「${lo.n}」切入，並借用「${hi.n}」已有的作法與負責人。</div>`;}
+
+  // 優先改善清單
+  const gaps=[...Q,...G].filter(q=>typeof ans[q.id]==='number'&&ans[q.id]<=1).sort((a,b)=>ans[a.id]-ans[b.id]);
+  h+=`<h3>優先改善清單（0–1 分項目，共 ${gaps.length} 項）</h3>`;
+  h+=gaps.length?gaps.map(q=>`<div class="gap"><b>${q.id} ${q.t}</b>（目前 ${ans[q.id]} 分）<div class="fx">→ ${q.fix}</div></div>`).join(''):`<p class="hint">沒有 0–1 分的項目，可從 2 分項目中挑選擴大推行。</p>`;
+  const un=[...Q,...G].filter(q=>ans[q.id]===undefined);
+  if(un.length)h+=`<p class="hint">尚未作答：${un.map(q=>q.id).join('、')}</p>`;
+
+  // 機會盤點
+  const ops=opps.filter(o=>o.res||o.plan);
+  if(ops.length){
+    h+=`<h3>循環機會盤點</h3><table><tr><th>#</th><th>資源／面向</th><th>流向</th><th>價值流失</th><th>循環方案</th><th>合作對象</th><th>效益／可行性</th></tr>`+
+     ops.map((o,i)=>`<tr><td>${i+1}</td><td>${esc(o.res)}<br><span class="hint">${esc(o.dim)}</span></td><td>${esc(o.flow)}</td><td>${esc(o.loss)}</td><td>${esc(o.plan)}</td><td>${esc(o.part)}</td><td>${esc(o.ben)}<br>效益 ${esc(o.v||'—')}／可行 ${esc(o.f||'—')}</td></tr>`).join('')+`</table>`;
+  }
+
+  // 現場討論表
+  h+=`<div class="pb"></div><h3>現場規劃討論表</h3><p class="hint">列印後可於現場逐題討論，填寫改善構想、負責單位與期限。</p>
+  <table class="disc"><tr><th style="width:44px">編號</th><th>檢核項目</th><th style="width:44px">分數</th><th>現況說明／佐證</th><th class="w">改善構想</th><th style="width:70px">負責單位</th><th style="width:60px">期限</th></tr>`;
+  DIM.forEach(d=>{
+    h+=`<tr><td colspan="7" style="background:${d.c};color:#fff;font-weight:700">${d.n}（${c.by[d.k].pct==null?'—':c.by[d.k].pct+'%'}）</td></tr>`;
+    Q.filter(q=>q.s===d.k).forEach(q=>h+=discRow(q));
+  });
+  h+=`<tr><td colspan="7" style="background:#5b6b7d;color:#fff;font-weight:700">推動機制（${c.gov.pct==null?'—':c.gov.pct+'%'}）</td></tr>`;
+  G.forEach(q=>h+=discRow(q));
+  h+=`</table><p class="src">架構依 ISO 59004:2024 六大原則與第 7 章實施指引，參考 BSI Taiwan ISO 59004 課程內容整理；本結果為內部自我檢核，不代表符合性查核結論。</p>`;
+
+  $('repOut').innerHTML=h;
+  window.lastCalc={comp,pct:c.tot.pct,lv:lv.n,by:Object.fromEntries(DIM.map(d=>[d.n,c.by[d.k].pct])),gov:c.gov.pct,gaps:gaps.map(q=>q.id).join('、'),opps:ops.map(o=>o.res).filter(Boolean).join('、')};
+}
+function scoreTxt(v){return v===undefined?'':(v==='na'?'N/A':v);}
+function discRow(q){return `<tr><td>${q.id}</td><td><b>${q.t}</b><br><span class="hint">${q.d}</span></td><td style="text-align:center">${scoreTxt(ans[q.id])}</td><td>${esc(notes[q.id]||'')}</td><td></td><td></td><td></td></tr>`;}
+
+function exportCSV(){
+  const rows=[['面向','編號','檢核項目','檢核重點','ISO 59004 原則','分數','現況說明／佐證','改善建議','改善構想','負責單位','期限']];
+  Q.forEach(q=>rows.push([DIM.find(d=>d.k===q.s).n,q.id,q.t,q.d,q.p.map(p=>PR[p]).join('、'),scoreTxt(ans[q.id]),notes[q.id]||'',q.fix,'','','']));
+  G.forEach(q=>rows.push(['推動機制',q.id,q.t,q.d,'第 7 章',scoreTxt(ans[q.id]),notes[q.id]||'',q.fix,'','','']));
+  const csv='﻿'+rows.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(',')).join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+  a.download=`ISO59004自評討論表_${($('c-name').value||'公司').replace(/[\\/:*?"<>|]/g,'')}.csv`;a.click();
+}
+
+/* ===== 送出結果給顧問（CRM 收單）===== */
+const LEAD_ENDPOINT='https://script.google.com/macros/s/AKfycbzHVU7fq2p3ej9aW1fyjBqXqrXLYyO0BZJi_VJvP9cWd_EThHQNcrJHentwnAfnA8od/exec';
+function submitLead(){
+  const name=$('lead-name').value.trim(),company=$('lead-company').value.trim(),phone=$('lead-phone').value.trim(),email=$('lead-email').value.trim();
+  const consent=$('lead-consent').checked,msg=$('lead-msg'),btn=$('lead-submit');
+  if(!name||!company||!phone){msg.className='lead-msg err';msg.textContent='請填寫姓名、公司/單位與聯絡電話。';return;}
+  if(!consent){msg.className='lead-msg err';msg.textContent='請先勾選個資同意聲明，再送出。';return;}
+  buildReport();const d=window.lastCalc;
+  if(!d){msg.className='lead-msg err';msg.textContent='請先完成自評再送出。';return;}
+  btn.disabled=true;btn.textContent='傳送中…';msg.className='lead-msg';msg.textContent='';
+  const byTxt=Object.entries(d.by).map(([k,v])=>`${k} ${v==null?'—':v+'%'}`).join('｜');
+  const summaryText=`【ISO 59004 循環經濟五大面向自評】\n公司：${d.comp}\n總分：${d.pct}%（${d.lv}）\n${byTxt}\n推動機制：${d.gov==null?'—':d.gov+'%'}\n優先改善：${d.gaps||'—'}\n機會盤點：${d.opps||'—'}\n—\n本結果為自評工具產出，僅供初步盤點參考。`;
+  fetch(LEAD_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},
+    body:JSON.stringify({tool:'ISO 59004 循環經濟五大面向自評',company,name,phone,email,area:d.comp,score:`循環經濟成熟度 ${d.pct}%（${d.lv}）`,summary:summaryText,consent})
+  }).then(()=>{msg.className='lead-msg ok';msg.textContent='✓ 已送出！顧問將於一個工作天內與您聯繫，感謝您的填寫。';btn.textContent='已送出';})
+  .catch(()=>{msg.className='lead-msg err';msg.textContent='送出時發生問題，請改用 Email（chalotte@gmail.com）或 LINE 官方帳號與顧問聯繫。';btn.disabled=false;btn.textContent='送出結果給顧問';});
+}
+
+/* ===== 指引 ===== */
+const REF=[
+{t:"ISO 59004 是什麼？可以驗證嗎？",h:`<ul class="tight">
+<li>ISO 59004:2024《循環經濟－詞彙、原則與實施指引》，提供循環經濟的共同語言、六大原則與實施方向，適用任何規模與產業的組織。</li>
+<li>屬「指引型（Type B）」標準，不像 ISO 9001／14001 有強制條文；市場上的查核是確認組織是否依其原則與指引推動，發給確認函，不是傳統驗證證書。</li>
+<li>同系列：<b>ISO 59010</b>（商業模式與價值網絡轉型）、<b>ISO 59020</b>（循環績效量測與評估）、<b>ISO 59040</b>（產品循環性資料表 PCDS）、ISO 59014（二次材料回收的永續性與可追溯性）。</li></ul>`},
+{t:"六大原則怎麼轉成企業決策提問？",h:`<table>
+<tr><th>原則</th><th>決策時要問</th></tr>
+<tr><td>系統思考</td><td>是否考量從原料、設計、使用到處置的完整生命週期？</td></tr>
+<tr><td>價值創造</td><td>如何透過維修、翻新、再製保留或增加資源價值？</td></tr>
+<tr><td>價值共享</td><td>哪些內外部夥伴需要一起參與，且各方都有實質效益？</td></tr>
+<tr><td>資源管理</td><td>如何縮小、延緩、封閉資源流，降低原生資源依賴？</td></tr>
+<tr><td>資源可追溯</td><td>是否掌握材料與設備的來源、使用歷程與去向？</td></tr>
+<tr><td>生態系統韌性</td><td>循環方案是否反而更耗能、更高碳或產生污染？</td></tr></table>`},
+{t:"為什麼是這五大面向？",h:`<ul class="tight">
+<li>六大原則偏抽象，現場討論時不容易對焦。<b>產品與設備、材料、包裝、採購、商業模式</b>五個面向對應企業日常的部門與流程，方便各部門認領。</li>
+<li>製造業通常從<b>材料（下腳料）</b>與<b>包裝</b>最容易起步，成本效益也最快看得到；<b>商業模式</b>改變最大，適合在前四面向有基礎後推動。</li>
+<li>不需要五個面向同時推動，先從衝擊最大、價值流失最明顯的環節切入。</li></ul>`},
+{t:"ISO 59004 第 7 章：實施步驟",h:`<ul class="tight">
+<li><b>7.2 背景與參考情境評估</b>：盤點現況、資源風險、客戶與法規要求。</li>
+<li><b>7.3 定義目的、使命、願景與目標</b>：經營層承諾與方向。</li>
+<li><b>7.4 策略優先順序與行動計畫</b>：從環境、社會、技術、組織、財務等面向評估方案並排序。</li>
+<li><b>7.5 實施</b>：跨部門與外部夥伴合作，管理變革與風險。</li>
+<li><b>7.6 監督、檢視與報告</b>：選擇循環指標、定期檢討（可參考 ISO 59020）。</li>
+<li>各階段可依企業狀況調整順序或平行進行，不是固定流程。</li></ul>`},
+{t:"循環指標從哪裡開始？",h:`<ul class="tight">
+<li><b>資源流入</b>：再生料使用比例、再使用零組件比例。</li>
+<li><b>資源流出</b>：廢棄物資源化率、實際回收再利用比例。</li>
+<li><b>價值保留</b>：設備／產品平均使用年限、整新再投入率、包材周轉次數。</li>
+<li><b>經濟面</b>：維修整新相較購新的節省金額、循環服務營收佔比。</li>
+<li>沒有一套指標適用所有企業，先選 3 項資料取得容易、與目標直接相關的指標。</li></ul>`},
+{t:"現場討論怎麼進行？（建議 2 小時）",h:`<ul class="tight">
+<li><b>事前</b>：各部門先填本工具，帶近一年物料、廢棄物、包材與設備汰換資料。</li>
+<li><b>30 分鐘</b>：看雷達圖，確認最弱與最強面向。</li>
+<li><b>45 分鐘</b>：逐題討論 0–1 分項目，填寫討論表的改善構想與負責單位。</li>
+<li><b>30 分鐘</b>：用四步驟完成 1–3 項機會盤點，依效益 × 可行性排序。</li>
+<li><b>15 分鐘</b>：確認第一個試點專案、負責人、追蹤指標與下次檢視日期。</li></ul>`}
+];
+function renderRef(){
+  $('refList').innerHTML=REF.map(r=>`<details><summary>${r.t}</summary><div class="body">${r.h}</div></details>`).join('')+
+  `<div class="card src">參考資料：<br>
+  ・ISO 59004:2024 Circular economy — Vocabulary, principles and guidance for implementation（<a href="https://www.iso.org/standard/80648.html">iso.org</a>）<br>
+  ・ISO 59010:2024 商業模式與價值網絡轉型指引；ISO 59020:2024 循環績效量測與評估<br>
+  ・BSI Taiwan ISO 59004 循環經濟課程講義（本工具架構參考）</div>`;
+}
+
+/* ===== 儲存 ===== */
+const KEY='iso59004-check-v1',FIELDS=['c-name','c-ind','c-scope','c-date','c-driver','c-team'];
+function saveAll(){try{localStorage.setItem(KEY,JSON.stringify({c:FIELDS.map(i=>$(i).value),ans,notes,opps}));}catch(e){}}
+function loadAll(){
+  try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(!d)return;
+    FIELDS.forEach((i,k)=>$(i).value=(d.c&&d.c[k])||'');ans=d.ans||{};notes=d.notes||{};opps=d.opps||[];}catch(e){}
+}
+function resetAll(){if(!confirm('確定清除全部自評資料？'))return;try{localStorage.removeItem(KEY);}catch(e){}
+  ans={};notes={};opps=[];FIELDS.forEach(i=>$(i).value='');renderQs();renderOpps();$('repOut').innerHTML='';}
+FIELDS.forEach(i=>{$(i).addEventListener('input',saveAll);$(i).addEventListener('change',saveAll);});
+loadAll();
+if(!$('c-date').value)$('c-date').value=new Date().toISOString().slice(0,10);
+renderIntro();renderQs();renderOpps();renderRef();
+</script>
+</body>
+</html>
