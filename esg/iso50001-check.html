@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ISO 50001 能源管理導入準備度自評｜Charlotte Chang 張雅雯</title>
+<meta name="description" content="依 ISO 50001:2018 架構，從啟動與權責、看見數據、聚焦改善、驗證成效、持續運作五大面向自評能源管理導入準備度，並提供重大能源使用（SEU）篩選與能源基線／EnPI 試算。">
+<style>
+:root{
+  --green:#1a7a4f; --green-dark:#0e5537; --green-light:#e8f5ee;
+  --blue:#1e5f8a; --blue-light:#e7f1f8;
+  --amber:#b7791f; --amber-light:#fdf3e0;
+  --purple:#6b46a8; --purple-light:#f0eaf8;
+  --red:#c0392b; --red-light:#fdeceb;
+  --teal:#13807a; --teal-light:#e3f4f3;
+  --ink:#1f2d3d; --gray:#6b7a8d; --line:#dde5ec; --bg:#f4f7f9; --card:#fff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.6}
+header{background:linear-gradient(135deg,var(--green-dark),var(--teal));color:#fff;padding:14px 16px;position:sticky;top:0;z-index:50;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+header h1{font-size:1.15rem}
+header .sub{font-size:.72rem;opacity:.88;margin-top:2px}
+header a.home{color:#fff;font-size:.78rem;text-decoration:none;opacity:.9;white-space:nowrap}
+nav{display:flex;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:58px;z-index:49;overflow-x:auto}
+nav button{flex:1;min-width:92px;padding:11px 6px;border:none;background:none;font-size:.88rem;font-family:inherit;color:var(--gray);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
+nav button.active{color:var(--green);border-bottom-color:var(--green);font-weight:700}
+main{max-width:1000px;margin:0 auto;padding:14px 12px 80px}
+.page{display:none}.page.active{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:12px}
+.card h2{font-size:1.02rem;color:var(--green);margin-bottom:8px}
+.card h3{font-size:.94rem;margin:14px 0 6px}
+.hint{font-size:.8rem;color:var(--gray)}
+input,select,textarea{padding:8px;border:1px solid var(--line);border-radius:7px;font-family:inherit;font-size:.88rem;background:#fff;width:100%}
+textarea{resize:vertical;min-height:38px}
+label.f{display:block;font-size:.78rem;color:var(--gray);margin:8px 0 3px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:640px){.grid2,.grid3{grid-template-columns:1fr}}
+.btn{display:inline-block;padding:9px 16px;border:none;border-radius:8px;font-family:inherit;font-size:.9rem;cursor:pointer;background:var(--green);color:#fff;text-decoration:none}
+.btn.sec{background:#fff;color:var(--green);border:1px solid var(--green)}
+.btn.warn{background:#fff;color:var(--red);border:1px solid var(--red)}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+table{width:100%;border-collapse:collapse;font-size:.8rem;margin:6px 0}
+th,td{border:1px solid var(--line);padding:6px 7px;text-align:left;vertical-align:top}
+th{background:var(--green-light);font-weight:700}
+/* 五大面向卡片 */
+.dimgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:8px}
+@media(max-width:760px){.dimgrid{grid-template-columns:1fr 1fr}}
+.dimc{border-radius:9px;padding:10px;color:#fff;font-size:.8rem;line-height:1.45}
+.dimc b{display:block;font-size:.95rem;margin-bottom:3px}
+.dimc span{opacity:.9;font-size:.72rem}
+/* 題目 */
+.dimHead{display:flex;align-items:center;gap:8px;margin:18px 0 8px;flex-wrap:wrap}
+.dimHead .b{font-weight:800;color:#fff;border-radius:8px;padding:3px 10px}
+.dimHead .n{font-weight:700}
+.dimHead .k{font-size:.76rem;color:var(--gray)}
+.q{border:1px solid var(--line);border-radius:9px;padding:10px 12px;margin-bottom:8px;background:#fff}
+.q .code{display:inline-block;font-size:.72rem;font-weight:700;color:#fff;border-radius:5px;padding:1px 7px;margin-right:6px}
+.q .t{font-weight:700;font-size:.9rem}
+.q .d{font-size:.8rem;color:#3d4b5c;margin:3px 0 4px}
+.q .ex{font-size:.74rem;color:var(--gray);margin-bottom:7px}
+.tag{display:inline-block;font-size:.68rem;border-radius:10px;padding:0 7px;margin-left:4px;border:1px solid var(--line);color:var(--gray);background:#fafbfc;vertical-align:middle}
+.tag.p{border-color:#b9d8c8;color:var(--green-dark);background:var(--green-light)}
+.tag.r{border-color:#bcd3e4;color:var(--blue);background:var(--blue-light)}
+.opts{display:flex;gap:5px;flex-wrap:wrap}
+.opts label{flex:1;min-width:92px;border:1px solid var(--line);border-radius:7px;padding:5px 7px;font-size:.76rem;cursor:pointer;display:flex;gap:5px;align-items:center;line-height:1.3}
+.opts input{width:auto;accent-color:var(--green)}
+.opts label.on{border-color:var(--green);background:var(--green-light);font-weight:700}
+.opts label.na.on{border-color:var(--gray);background:#eef1f4}
+.note{margin-top:7px;font-size:.8rem;min-height:34px}
+.prog{font-size:.8rem;color:var(--gray);text-align:right;margin-top:6px}
+.bar{height:14px;border-radius:7px;background:#e8edf2;overflow:hidden;margin:3px 0 8px}
+.bar>div{height:100%}
+.brow{display:grid;grid-template-columns:120px 1fr 60px;gap:8px;align-items:center;font-size:.84rem}
+.brow .bar{margin:4px 0}
+.big{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.score{font-size:2.2rem;font-weight:800;color:var(--green)}
+.level{display:inline-block;padding:3px 10px;border-radius:12px;font-size:.82rem;font-weight:700}
+.result{border-left:4px solid var(--green);background:var(--green-light);padding:10px 12px;border-radius:0 8px 8px 0;margin:10px 0;font-size:.88rem}
+.result.amber{border-color:var(--amber);background:var(--amber-light)}
+.gap{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-bottom:6px;font-size:.84rem;background:#fff}
+.gap b{color:var(--red)}
+.gap .fx{color:var(--green-dark);margin-top:3px}
+.chartwrap{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:center}
+@media(max-width:700px){.chartwrap{grid-template-columns:1fr}}
+.opp{border:1px solid var(--line);border-radius:9px;padding:10px 12px;margin-bottom:10px;background:#fff}
+.opp .h{font-weight:700;color:var(--teal);margin-bottom:4px}
+.steps4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0}
+@media(max-width:640px){.steps4{grid-template-columns:1fr 1fr}}
+.steps4 div{background:var(--teal-light);border-radius:8px;padding:8px;font-size:.78rem}
+.steps4 b{display:block;color:var(--teal)}
+details{border:1px solid var(--line);border-radius:9px;margin-bottom:8px;background:#fff}
+summary{padding:11px 12px;cursor:pointer;font-weight:700;font-size:.9rem;list-style:none;display:flex;justify-content:space-between}
+summary::after{content:"＋";color:var(--gray)}
+details[open] summary::after{content:"－"}
+details .body{padding:0 12px 12px;font-size:.86rem}
+ul.tight{padding-left:18px}ul.tight li{margin-bottom:4px}
+.src{font-size:.72rem;color:var(--gray);margin-top:8px;border-top:1px dashed var(--line);padding-top:6px}
+.src a,.body a{color:var(--blue);word-break:break-all}
+footer{text-align:center;font-size:.75rem;color:var(--gray);padding:18px 10px 8px}
+.disc td.w{min-width:110px}
+.disc td{height:34px}
+.printOnly{display:none}
+@media print{
+  header,nav,.btnrow,footer,.noprint,.lead-box{display:none!important}
+  body{background:#fff;font-size:12px}
+  main{padding:0;max-width:none}
+  .page{display:none}.page.active{display:block}
+  .card{border:none;padding:0 0 8px}
+  .printOnly{display:block}
+  table{font-size:10.5px}
+  .disc tr{page-break-inside:avoid}
+  .pb{page-break-before:always}
+}
+.lead-box{margin-top:14px;border:1px solid var(--green);background:var(--green-light);border-radius:10px;padding:16px}
+.lead-title{font-size:1rem;font-weight:700;color:var(--green);margin-bottom:4px}
+.lead-sub{font-size:.8rem;color:var(--gray);line-height:1.6;margin-bottom:12px}
+.lead-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+@media(max-width:560px){.lead-grid{grid-template-columns:1fr}}
+.lead-consent{display:flex;align-items:flex-start;gap:7px;font-size:.76rem;color:var(--gray);line-height:1.5;margin-bottom:11px;cursor:pointer}
+.lead-consent input{margin-top:2px;width:14px;height:14px;flex-shrink:0;accent-color:var(--green)}
+.lead-msg{font-size:.82rem;margin-top:9px;text-align:center;line-height:1.5}
+.lead-msg.ok{color:var(--green);font-weight:700}
+.lead-msg.err{color:var(--red)}
+.x{border:none;background:none;color:var(--red);font-size:1.05rem;cursor:pointer;padding:6px}
+#seuTbl input,#seuTbl select,#enTbl input{padding:5px;font-size:.8rem}
+</style>
+</head>
+<body>
+<header>
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+    <h1>ISO 50001 能源管理導入準備度自評</h1><a class="home" href="../index.html">← 回首頁</a>
+  </div>
+  <div class="sub">依 ISO 50001:2018 架構整理｜導入準備度自評・重大能源使用（SEU）篩選・能源績效指標（EnPI）試算</div>
+</header>
+<nav>
+  <button class="active" onclick="go('intro',this)">① 基本資料</button>
+  <button onclick="go('check',this)">② 準備度自評</button>
+  <button onclick="go('seu',this)">③ SEU 篩選</button>
+  <button onclick="go('enpi',this)">④ EnPI 試算</button>
+  <button onclick="go('rep',this)">⑤ 結果與討論表</button>
+  <button onclick="go('ref',this)">指引</button>
+</nav>
+<main>
+
+<!-- ===== ① 基本資料 ===== -->
+<section class="page active" id="p-intro">
+  <div class="card">
+    <h2>這份自評在做什麼？</h2>
+    <p class="hint">ISO 50001 管的不是「少用電」，而是一套能持續改善能源績效的管理機制。本工具把標準的第 4～10 章轉成 <b>五大面向 25 題</b>，再加上兩個試算：找出最耗能的設備（SEU）、用產量校正後看真實能效（EnPI）。約 20 分鐘可完成，資料只存在您的瀏覽器。</p>
+    <div class="dimgrid" id="dimIntro"></div>
+  </div>
+  <div class="card">
+    <h2>Step 1｜公司基本資料</h2>
+    <div class="grid2">
+      <div><label class="f">公司名稱</label><input type="text" id="c-name" placeholder="○○工業股份有限公司"></div>
+      <div><label class="f">產業別</label>
+        <select id="c-ind">
+          <option value="">— 請選擇 —</option>
+          <option>金屬、機械加工</option><option>電子、半導體、光電</option><option>塑膠、橡膠、化工</option>
+          <option>紡織、成衣</option><option>食品、飲料</option><option>汽機車零組件</option>
+          <option>其他製造業</option><option>服務業、通路、資料中心</option>
+        </select></div>
+      <div><label class="f">評估範圍（廠區／建物）</label><input type="text" id="c-scope" placeholder="例：大社廠全廠（含辦公區）"></div>
+      <div><label class="f">評估日期</label><input type="date" id="c-date"></div>
+      <div><label class="f">推動動機（擇主要者）</label>
+        <select id="c-driver">
+          <option value="">— 請選擇 —</option>
+          <option>電費上漲，想控制成本</option>
+          <option>能源大用戶法定節電義務（契約容量 800 kW 以上）</option>
+          <option>品牌客戶／供應鏈要求</option>
+          <option>碳費、CBAM 與溫室氣體盤查需要</option>
+          <option>永續報告書／ESG 評鑑揭露</option>
+          <option>準備 ISO 50001 驗證</option>
+        </select></div>
+      <div><label class="f">已有的管理系統</label><input type="text" id="c-sys" placeholder="例：ISO 9001、ISO 14001、ISO 14064-1"></div>
+    </div>
+    <h3>評分方式（0–4 成熟度）</h3>
+    <table>
+      <tr><th style="width:70px">分數</th><th style="width:110px">等級</th><th>判斷方式</th></tr>
+      <tr><td>0</td><td>未開始</td><td>尚未意識到或沒有任何作法</td></tr>
+      <tr><td>1</td><td>起步</td><td>有想法或做過一次，沒有固定作法、沒有紀錄</td></tr>
+      <tr><td>2</td><td>局部推行</td><td>部分廠區、設備或部門已在做，有基本紀錄</td></tr>
+      <tr><td>3</td><td>制度化</td><td>已寫入程序，有負責人、頻率與紀錄，全面執行</td></tr>
+      <tr><td>4</td><td>持續改善</td><td>定期以數據檢討成效並調整，可提出佐證給客戶或驗證單位</td></tr>
+      <tr><td>N/A</td><td>不適用</td><td>與本公司無關，不列入計分（請於備註說明理由）</td></tr>
+    </table>
+    <p class="hint">總分換算：80% 以上＝優（持續改善）｜60–79%＝良（制度化）｜40–59%＝可（局部推行）｜20–39%＝待加強（萌芽期）｜未滿 20%＝差（未起步）。</p>
+    <div class="btnrow"><button class="btn" onclick="goN('check')">開始自評 →</button></div>
+  </div>
+</section>
+
+<!-- ===== ② 準備度自評 ===== -->
+<section class="page" id="p-check">
+  <div class="card">
+    <h2>Step 2｜五大面向準備度</h2>
+    <p class="hint">依導入順序排列：先建立權責、看見數據、聚焦重點、驗證成效，最後讓制度持續運作。每題選最符合現況的分數，「現況說明／佐證」會帶入討論表。灰色標籤為對應的 ISO 50001:2018 條文。</p>
+    <div class="prog" id="progTop"></div>
+  </div>
+  <div id="qList"></div>
+  <div class="btnrow">
+    <button class="btn" onclick="goN('seu')">下一步：SEU 篩選 →</button>
+    <button class="btn sec" onclick="goN('rep')">直接看結果</button>
+    <button class="btn warn" onclick="resetAll()">清除全部</button>
+  </div>
+</section>
+
+<!-- ===== ③ SEU ===== -->
+<section class="page" id="p-seu">
+  <div class="card">
+    <h2>Step 3｜重大能源使用（SEU）快速篩選</h2>
+    <p class="hint">沒有分項電表也能先做：用設備銘牌功率 × 台數 × 平均負載率 × 每日運轉時數 × 年運轉天數，估算各設備的年用電量並排序。累計占比達 80% 以內的設備，就是最值得優先管理的 SEU。</p>
+    <div class="grid3">
+      <div><label class="f">平均電價（元／度，看電費單）</label><input type="number" id="seu-price" value="3.5" step="0.1" oninput="calcSEU();saveAll()"></div>
+      <div><label class="f">電力排放係數（kgCO₂e／度）</label><input type="number" id="seu-ef" value="0.467" step="0.001" oninput="calcSEU();saveAll()"></div>
+      <div><label class="f">電費單年用電量（度，選填，用來核對）</label><input type="number" id="seu-bill" placeholder="例：2400000" oninput="calcSEU();saveAll()"></div>
+    </div>
+    <p class="hint" style="margin-top:4px">排放係數預設為能源署公告 114 年度電力排放係數 0.467，新年度公告後請更新。</p>
+  </div>
+  <div class="card">
+    <div style="overflow-x:auto"><table id="seuTbl"></table></div>
+    <div class="btnrow"><button class="btn sec" onclick="addSEU()">＋ 新增設備</button><button class="btn sec" onclick="sampleSEU()">帶入範例（一般金屬加工廠）</button></div>
+    <div id="seuOut"></div>
+  </div>
+  <div class="btnrow"><button class="btn" onclick="goN('enpi')">下一步：EnPI 試算 →</button></div>
+</section>
+
+<!-- ===== ④ EnPI ===== -->
+<section class="page" id="p-enpi">
+  <div class="card">
+    <h2>Step 4｜能源基線（EnB）與能源績效指標（EnPI）試算</h2>
+    <p class="hint">只看總用電量會被產量騙：產量增加時用電一定變多。填入基準年 12 個月的用電量與產量，工具會建立「用電 = 固定用電 + 每單位產量用電 × 產量」的基線模型，再拿比較期的實績與模型預估值比較，算出排除產量影響後的真實節能量。</p>
+    <div class="grid3">
+      <div><label class="f">產量單位</label><input type="text" id="en-unit" value="噸" oninput="calcEnPI();saveAll()"></div>
+      <div><label class="f">基準年</label><input type="text" id="en-year" placeholder="例：2025" oninput="saveAll()"></div>
+      <div><label class="f">&nbsp;</label><button class="btn sec" style="width:100%" onclick="sampleEnPI()">帶入範例數據</button></div>
+    </div>
+  </div>
+  <div class="card">
+    <h3 style="margin-top:0">基準期（12 個月）</h3>
+    <div style="overflow-x:auto"><table id="enTbl"></table></div>
+    <div id="enModel"></div>
+  </div>
+  <div class="card">
+    <h3 style="margin-top:0">比較期（例如今年 1–9 月合計）</h3>
+    <div class="grid3">
+      <div><label class="f">比較期月數</label><input type="number" id="cp-m" min="1" max="12" placeholder="例：9" oninput="calcEnPI();saveAll()"></div>
+      <div><label class="f">比較期實際用電量合計（度）</label><input type="number" id="cp-kwh" oninput="calcEnPI();saveAll()"></div>
+      <div><label class="f">比較期產量合計</label><input type="number" id="cp-out" oninput="calcEnPI();saveAll()"></div>
+    </div>
+    <div id="enCompare"></div>
+  </div>
+  <div class="btnrow"><button class="btn" onclick="goN('rep')">產生結果與討論表 →</button></div>
+</section>
+
+<!-- ===== ⑤ 結果 ===== -->
+<section class="page" id="p-rep">
+  <div class="card">
+    <div class="printOnly"><h2 style="color:#000">ISO 50001 能源管理導入準備度自評結果</h2></div>
+    <div id="repOut"></div>
+    <div class="btnrow noprint">
+      <button class="btn" onclick="buildReport();window.print()">列印／另存 PDF（含現場討論表）</button>
+      <button class="btn sec" onclick="exportCSV()">下載討論表 CSV（可用 Excel 開）</button>
+    </div>
+    <div class="lead-box" id="leadBox">
+      <div class="lead-title">需要協助建立能源基線與導入計畫？</div>
+      <div class="lead-sub">留下聯絡方式，顧問將於一個工作天內與您聯繫，安排現場能源審查討論，協助鎖定 SEU、建立 EnB／EnPI 與導入時程。</div>
+      <div class="lead-grid">
+        <input type="text" id="lead-name" placeholder="您的姓名 ＊">
+        <input type="text" id="lead-company" placeholder="公司 / 單位 ＊">
+        <input type="tel" id="lead-phone" placeholder="聯絡電話 ＊">
+        <input type="email" id="lead-email" placeholder="Email（選填）">
+      </div>
+      <label class="lead-consent">
+        <input type="checkbox" id="lead-consent">
+        <span>我同意將上述聯絡資訊與本次評估結果提供予顧問，作為後續聯繫與服務之用；個資僅用於本目的，不作其他用途。</span>
+      </label>
+      <button type="button" class="btn" id="lead-submit" onclick="submitLead()" style="width:100%">送出結果給顧問</button>
+      <div class="lead-msg" id="lead-msg"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 指引 ===== -->
+<section class="page" id="p-ref">
+  <div class="card"><h2>ISO 50001 快速指引</h2><p class="hint">給廠務、總務、財務與經營層的重點說明。</p></div>
+  <div id="refList"></div>
+</section>
+
+</main>
+<footer>
+  Charlotte Chang 張雅雯 製作｜架構依 ISO 50001:2018 能源管理系統條文（第 4–10 章）整理<br>
+  本工具為內部自我檢核與試算用，結果不代表符合 ISO 50001 或通過驗證；節能量估算請以實際量測為準。
+</footer>
+
+<script>
+/* ===== 五大面向 ===== */
+const DIM=[
+ {k:"K",n:"啟動與權責",kw:"主管承諾・範圍・團隊",c:"#1a7a4f",q:"誰來承諾？管哪些廠區？誰負責推動？"},
+ {k:"S",n:"看見數據",kw:"帳單・設備清冊・計量",c:"#1e5f8a",q:"知道用了多少、用在哪裡嗎？數據缺口在哪？"},
+ {k:"F",n:"聚焦改善",kw:"SEU・變數・目標與行動",c:"#b7791f",q:"最耗能的是哪些設備？先改哪一項最划算？"},
+ {k:"V",n:"驗證成效",kw:"EnB・EnPI・稽核・審查",c:"#6b46a8",q:"節能真的有效嗎？能排除產量與天氣影響嗎？"},
+ {k:"R",n:"持續運作",kw:"SOP・採購・訓練・矯正",c:"#13807a",q:"人員異動、時間拉長後，成果還留得住嗎？"}
+];
+
+/* ===== 題庫：cl 條文, t 題目, d 檢核重點, ex 舉例, fix 改善建議 ===== */
+const Q=[
+ {id:"K1",s:"K",cl:"5.1／5.2",t:"高階主管承諾與能源政策",d:"經營層是否核定能源政策，明確承諾改善能源績效，並對內公告？",ex:"例：總經理簽署的能源政策、年度經營會議納入能源議題",fix:"由總經理核定一頁式能源政策（改善能源績效、遵守法規、提供資源、支持高能效採購），公告並納入新人訓練。"},
+ {id:"K2",s:"K",cl:"5.3",t:"跨部門推動團隊",d:"是否指派能源管理代表，並成立含廠務、生產、採購、財務、總務的跨部門小組？",ex:"例：能源管理小組名單、任命公告",fix:"以正式公告任命能源管理代表與小組成員，賦予跨部門協調權限，避免只有廠務一個單位在扛。"},
+ {id:"K3",s:"K",cl:"4.3",t:"管理範圍與邊界",d:"是否明確界定納管的廠區、建物、產線與能源種類？分階段導入時，是否沒有任意排除重要設施？",ex:"例：廠區平面圖標示管理邊界、範圍說明文件",fix:"畫出管理邊界圖，列出納管的廠區、建物與能源種類；可先從生產區開始，但空壓、冰水等主要公用設備不得排除。"},
+ {id:"K4",s:"K",cl:"5.3",t:"職責納入工作職掌與 KPI",d:"能源管理工作是否寫入相關人員的職務說明與績效指標，而不是額外義務？",ex:"例：職務說明書、部門 KPI 含單位能耗",fix:"把能源工作寫入能源管理代表與 SEU 負責人的職務說明，並將單位能耗納入部門 KPI。"},
+ {id:"K5",s:"K",cl:"7.1",t:"資源與預算",d:"是否編列能源管理所需的人力、量測儀器與節能改善預算？",ex:"例：年度節能預算、電表與監控系統建置經費",fix:"在年度預算中獨立編列「能源管理與節能改善」科目，先保留量測與小型改善的經費。"},
+
+ {id:"S1",s:"S",cl:"6.3",t:"能源帳單彙整",d:"是否彙整近 2–3 年的電費、天然氣、燃油等帳單，掌握用量、金額、契約容量與季節趨勢？",ex:"例：電費單（含尖離峰度數、契約容量、超約紀錄）",fix:"由財務／總務按月彙整 24–36 個月帳單成一張表，標出超約月份與尖峰用電比例。"},
+ {id:"S2",s:"S",cl:"6.3",t:"耗能設備清冊",d:"是否建立主要耗能設備清冊，包含名稱、額定功率、數量、運轉時數與使用年限？",ex:"例：空壓機、冰水主機、熱處理爐、射出機、照明清冊",fix:"先列出功率 10 kW 以上或數量多的設備，用本工具「SEU 篩選」頁估算年用電量。"},
+ {id:"S3",s:"S",cl:"6.3",t:"生產資料對應",d:"是否能把月產量、產品組合、班別、停機資料與能源用量對應起來？",ex:"例：月產量報表、班別表、停機與換線紀錄",fix:"與生管約定每月提供產量與班別資料，和用電量放在同一張表，作為 EnPI 計算基礎。"},
+ {id:"S4",s:"S",cl:"6.6",t:"計量架構盤點",d:"是否清楚目前有哪些總表、分表、可讀取的設備數據，以及哪些重要設備沒有量測？",ex:"例：單線圖標示電表位置、計量缺口清單",fix:"在單線圖標出現有電表，列出「沒有量測的 SEU」缺口清單，作為後續增設電表的依據。"},
+ {id:"S5",s:"S",cl:"6.6",t:"數據缺口補強計畫",d:"缺少分表或運轉時數時，是否有估算方法，並規劃逐步以短期量測或增設電表補強？",ex:"例：銘牌功率估算、可攜式電力分析儀短期量測",fix:"短期先用銘牌功率 × 運轉時數估算，再針對 SEU 安排 1–2 週可攜式量測，最後增設固定電表。"},
+
+ {id:"F1",s:"F",cl:"6.3",t:"鑑別重大能源使用（SEU）",d:"是否依能耗占比與節能潛力，找出約占總能耗 80% 的關鍵設備或系統，並指定負責人？",ex:"例：SEU 清單（空壓系統、冰水系統、加熱爐）與負責人",fix:"用 SEU 篩選結果確認前 3–5 項 SEU，每一項指定負責人，並列出影響其能耗的操作參數。"},
+ {id:"F2",s:"F",cl:"6.3／6.4",t:"辨識相關變數",d:"是否找出影響能耗的變數（產量、外氣溫度、產品組合、班別），並了解它們的影響程度？",ex:"例：用電與產量、度日數的關係圖",fix:"用本工具「EnPI 試算」頁檢驗用電與產量的相關程度；相關性低時，再加入外氣溫度等變數檢討。"},
+ {id:"F3",s:"F",cl:"6.3",t:"改善機會清單與排序",d:"是否列出節能改善機會，並依節能量、投資金額、回收年限、技術可行性與風險排序？",ex:"例：節能機會清單（空壓洩漏、變頻、照明、冰水溫度設定）",fix:"先做低成本、免停機的項目（洩漏修補、設定值調整、待機關機），再排需要投資的項目並附回收年限。"},
+ {id:"F4",s:"F",cl:"6.2",t:"目標、標的與行動計畫",d:"是否訂定可量化的能源目標（例：單位能耗每年降 3%），並有負責人、資源、期限與驗證方式的行動計畫？",ex:"例：年度能源目標表、行動計畫追蹤表",fix:"以單位產品能耗設定目標，每項行動寫清楚負責人、預算、完成日與「如何證明有效」。"},
+ {id:"F5",s:"F",cl:"4.2／6.1",t:"法規與客戶要求",d:"是否掌握適用的能源法規（如能源大用戶節電義務、碳費）與客戶要求，並納入規劃？",ex:"例：法規鑑別清單、客戶供應商問卷",fix:"建立能源與碳相關法規清單，確認是否屬能源大用戶，並把客戶的節能減碳要求列入年度目標。"},
+
+ {id:"V1",s:"V",cl:"6.5",t:"建立能源基線（EnB）",d:"是否選定基準期（通常 12 個月），建立可比較的能源基線，並訂有基線重新調整的條件？",ex:"例：基準年用電與產量資料、基線模型",fix:"以最近一個完整年度為基準期，用 EnPI 試算頁建立模型；產線大幅增減時須重新調整基線。"},
+ {id:"V2",s:"V",cl:"6.4",t:"設定能源績效指標（EnPI）",d:"是否設定能排除產量干擾的指標，例如單位產品用電（度／噸），並分層到 SEU？",ex:"例：全廠度／噸、空壓系統度／立方米",fix:"全廠至少一個單位能耗指標，每個 SEU 再設一個設備層級指標，並寫明計算方式與資料來源。"},
+ {id:"V3",s:"V",cl:"9.1",t:"定期監測與成效驗證",d:"是否每月追蹤 EnPI、比較實績與基線預估值，偏差過大時調查原因？",ex:"例：能源月報、異常偏差調查紀錄",fix:"建立能源月報：當月實績、基線預估、差異與原因說明，偏差超過 10% 即啟動調查。"},
+ {id:"V4",s:"V",cl:"9.2",t:"內部稽核",d:"是否定期稽核能源管理制度是否落實，並追蹤稽核發現的改善？",ex:"例：內部稽核計畫、稽核報告",fix:"已有 ISO 9001／14001 的公司，可把能源管理納入既有內部稽核一併執行，降低負擔。"},
+ {id:"V5",s:"V",cl:"9.3",t:"管理審查",d:"經營層是否定期檢討能源績效、目標達成、資源需求，並做出決策？",ex:"例：管理審查會議紀錄、決議事項追蹤",fix:"每年至少一次由總經理主持管理審查，可與既有品質、環境管理審查合併召開。"},
+
+ {id:"R1",s:"R",cl:"8.1",t:"SEU 運轉與維護 SOP",d:"SEU 是否有運轉設定值、維護保養標準與交接檢核，避免改善後又回到舊習慣？",ex:"例：空壓機壓力設定標準、冰水出水溫度標準、洩漏巡檢表",fix:"為每項 SEU 訂定關鍵操作參數與保養頻率，納入交接班檢核表與設備巡檢。"},
+ {id:"R2",s:"R",cl:"8.2／8.3",t:"高能效採購與設計",d:"採購設備與新建、改建工程時，是否把能源效率與全生命週期成本納入規格與評選？",ex:"例：採購規範含能效等級、生命週期成本比較表",fix:"在採購規範加入能效要求，金額門檻以上的設備須提出含電費的生命週期成本比較。"},
+ {id:"R3",s:"R",cl:"7.2／7.3",t:"分層教育訓練",d:"是否依主管、能管團隊、設備人員、現場操作、採購等不同角色，安排對應的能源訓練？",ex:"例：年度訓練計畫、操作人員節能訓練紀錄",fix:"主管著重政策與法規，設備人員著重 SEU 效率與保養，現場人員著重 SOP 與待機關機，採購著重生命週期成本。"},
+ {id:"R4",s:"R",cl:"7.4",t:"溝通與全員參與",d:"是否公開各單位能耗與目標達成情形，並有節能提案與獎勵機制，鼓勵同仁主動回報浪費？",ex:"例：能源看板、節能提案表、優良提案表揚",fix:"每月公告各部門能耗排行與改善案例，設立線上節能提案表，採用的提案公開表揚並給予獎勵。"},
+ {id:"R5",s:"R",cl:"10.1／10.2",t:"異常矯正與持續改善",d:"能耗異常或稽核缺失時，是否做根本原因分析、採取矯正措施，並確認有效？",ex:"例：矯正措施單、8D／QC 手法分析紀錄",fix:"沿用品質系統的矯正措施流程處理能耗異常，結案前須以數據確認改善有效。"}
+];
+
+const LV=[
+ {min:0,g:"差",n:"第 0 級｜未起步",c:"#c0392b",bg:"#fdeceb",d:"能源管理尚未系統化。建議先做兩件事：彙整 24 個月電費單，用 SEU 篩選頁找出前三大耗能設備。"},
+ {min:20,g:"待加強",n:"第 1 級｜萌芽期",c:"#b7791f",bg:"#fdf3e0",d:"有零星節能作法，但缺乏數據與權責。建議先取得主管承諾、成立跨部門小組，並建立設備清冊與帳單彙整。"},
+ {min:40,g:"可",n:"第 2 級｜局部推行",c:"#1e5f8a",bg:"#e7f1f8",d:"已掌握部分數據與改善項目。下一步是建立能源基線與 EnPI，讓節能成效可以排除產量影響、被客觀驗證。"},
+ {min:60,g:"良",n:"第 3 級｜制度化",c:"#1a7a4f",bg:"#e8f5ee",d:"能源管理已大致制度化。建議補強內部稽核、管理審查與 SEU 操作標準，可評估申請 ISO 50001 驗證。"},
+ {min:80,g:"優",n:"第 4 級｜持續改善",c:"#0e5537",bg:"#d4ede0",d:"已形成持續改善循環。可將節能成果轉為減碳實績揭露，並往再生能源與能源轉型推進。"}
+];
+const OPTS=[[0,"0 未開始"],[1,"1 起步"],[2,"2 局部推行"],[3,"3 制度化"],[4,"4 持續改善"],["na","N/A"]];
+const CAT=["空壓系統","冰水／空調","照明","馬達／泵浦／風機","加熱爐／鍋爐","生產設備","資訊／機房","其他"];
+
+let ans={},notes={},seu=[],en=[];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=(n,d=0)=>isFinite(n)?Number(n).toLocaleString('zh-TW',{maximumFractionDigits:d,minimumFractionDigits:d}):'—';
+const num=v=>{const x=parseFloat(v);return isFinite(x)?x:0;};
+
+function go(p,btn){
+  document.querySelectorAll('.page').forEach(e=>e.classList.remove('active'));
+  $('p-'+p).classList.add('active');
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+  if(btn)btn.classList.add('active');window.scrollTo(0,0);saveAll();
+  if(p==='rep')buildReport();
+}
+function goN(p){const i=['intro','check','seu','enpi','rep','ref'].indexOf(p);go(p,document.querySelectorAll('nav button')[i]);}
+
+function renderIntro(){
+  $('dimIntro').innerHTML=DIM.map((d,i)=>`<div class="dimc" style="background:${d.c}"><b>0${i+1} ${d.n}</b>${d.q}<br><span>${d.kw}</span></div>`).join('');
+}
+
+/* ===== 自評 ===== */
+function qHTML(q,color){
+  const v=ans[q.id];
+  return `<div class="q" id="q-${q.id}">
+   <div><span class="code" style="background:${color}">${q.id}</span><span class="t">${q.t}</span><span class="tag p">條文 ${q.cl}</span></div>
+   <div class="d">${q.d}</div><div class="ex">${q.ex}</div>
+   <div class="opts">${OPTS.map(([val,lab])=>`<label class="${val==='na'?'na ':''}${String(v)===String(val)?'on':''}"><input type="radio" name="r-${q.id}" value="${val}" ${String(v)===String(val)?'checked':''} onchange="setAns('${q.id}','${val}')">${lab}</label>`).join('')}</div>
+   <textarea class="note" placeholder="現況說明／佐證／討論重點" oninput="notes['${q.id}']=this.value;saveAll()">${esc(notes[q.id]||'')}</textarea>
+  </div>`;
+}
+function renderQs(){
+  $('qList').innerHTML=DIM.map((d,i)=>`<div class="dimHead"><span class="b" style="background:${d.c}">0${i+1}</span><span class="n">${d.n}</span><span class="k">${d.kw}</span></div>`+
+    Q.filter(q=>q.s===d.k).map(q=>qHTML(q,d.c)).join('')).join('');
+  updProg();
+}
+function setAns(id,val){
+  ans[id]=val==='na'?'na':Number(val);
+  document.querySelectorAll(`#q-${id} .opts label`).forEach(l=>l.classList.toggle('on',l.querySelector('input').checked));
+  updProg();saveAll();
+}
+function updProg(){$('progTop').textContent=`已完成 ${Object.keys(ans).length} / ${Q.length} 題`;}
+
+/* ===== SEU ===== */
+function blankSEU(){return {n:'',c:'',kw:'',q:1,lf:70,h:'',d:300};}
+function renderSEU(){
+  if(!seu.length)seu=[blankSEU(),blankSEU(),blankSEU()];
+  $('seuTbl').innerHTML=`<tr><th>設備名稱</th><th>類別</th><th>額定功率 kW</th><th>台數</th><th>平均負載率 %</th><th>每日運轉時數</th><th>年運轉天數</th><th></th></tr>`+
+   seu.map((r,i)=>`<tr>
+    <td><input value="${esc(r.n)}" oninput="seu[${i}].n=this.value;calcSEU();saveAll()" placeholder="例：螺旋式空壓機"></td>
+    <td><select onchange="seu[${i}].c=this.value;calcSEU();saveAll()"><option value="">—</option>${CAT.map(c=>`<option ${r.c===c?'selected':''}>${c}</option>`).join('')}</select></td>
+    <td><input type="number" value="${esc(r.kw)}" oninput="seu[${i}].kw=this.value;calcSEU();saveAll()" style="min-width:70px"></td>
+    <td><input type="number" value="${esc(r.q)}" oninput="seu[${i}].q=this.value;calcSEU();saveAll()" style="min-width:55px"></td>
+    <td><input type="number" value="${esc(r.lf)}" oninput="seu[${i}].lf=this.value;calcSEU();saveAll()" style="min-width:60px"></td>
+    <td><input type="number" value="${esc(r.h)}" oninput="seu[${i}].h=this.value;calcSEU();saveAll()" style="min-width:60px"></td>
+    <td><input type="number" value="${esc(r.d)}" oninput="seu[${i}].d=this.value;calcSEU();saveAll()" style="min-width:60px"></td>
+    <td><button class="x" onclick="delSEU(${i})" title="刪除">✕</button></td></tr>`).join('');
+  calcSEU();
+}
+function addSEU(){seu.push(blankSEU());renderSEU();saveAll();}
+function delSEU(i){seu.splice(i,1);renderSEU();saveAll();}
+function sampleSEU(){
+  if(seu.some(r=>r.n||r.kw)&&!confirm('範例會取代目前的設備資料，確定嗎？'))return;
+  seu=[
+   {n:"螺旋式空壓機",c:"空壓系統",kw:75,q:3,lf:75,h:20,d:300},
+   {n:"冰水主機",c:"冰水／空調",kw:150,q:1,lf:65,h:16,d:300},
+   {n:"熱處理爐",c:"加熱爐／鍋爐",kw:120,q:1,lf:60,h:20,d:280},
+   {n:"CNC 加工中心",c:"生產設備",kw:22,q:12,lf:45,h:16,d:300},
+   {n:"冷卻水塔與泵浦",c:"馬達／泵浦／風機",kw:30,q:2,lf:70,h:16,d:300},
+   {n:"廠房照明（LED）",c:"照明",kw:0.1,q:300,lf:100,h:14,d:300},
+   {n:"辦公室空調",c:"冰水／空調",kw:15,q:3,lf:60,h:10,d:250},
+   {n:"排氣與集塵風機",c:"馬達／泵浦／風機",kw:15,q:2,lf:70,h:16,d:300}
+  ];renderSEU();saveAll();
+}
+function seuCalc(){
+  const price=num($('seu-price').value),ef=num($('seu-ef').value);
+  const rows=seu.map(r=>({...r,kwh:num(r.kw)*num(r.q)*num(r.lf)/100*num(r.h)*num(r.d)})).filter(r=>r.kwh>0).sort((a,b)=>b.kwh-a.kwh);
+  const tot=rows.reduce((s,r)=>s+r.kwh,0);let cum=0;
+  rows.forEach(r=>{const before=cum;r.pct=r.kwh/tot*100;cum+=r.pct;r.cum=cum;r.isSEU=before<80;});
+  return {rows,tot,price,ef};
+}
+function calcSEU(){
+  const {rows,tot,price,ef}=seuCalc();
+  if(!rows.length){$('seuOut').innerHTML='<p class="hint" style="margin-top:8px">填入設備資料後，會自動排序並標出 SEU。也可以先按「帶入範例」看看結果長什麼樣子。</p>';return;}
+  const bill=num($('seu-bill').value);
+  const seuN=rows.filter(r=>r.isSEU);
+  let h=`<h3>估算結果：年用電約 ${fmt(tot)} 度｜電費約 NT$${fmt(tot*price/10000,1)} 萬｜排碳約 ${fmt(tot*ef/1000,1)} 噸 CO₂e</h3>`;
+  if(bill>0){const cov=tot/bill*100;
+    h+=`<div class="result ${cov<70||cov>110?'amber':''}">估算值占電費單年用電的 <b>${fmt(cov)}%</b>。${cov<70?'差距偏大，可能有設備漏列，或負載率、運轉時數估得偏低，建議補列或現場確認。':cov>110?'估算值高於帳單，負載率或運轉時數可能估得偏高，建議與現場人員核對。':'估算與帳單大致吻合，可用來做初步 SEU 判斷。'}</div>`;}
+  h+=`<table><tr><th>排序</th><th>設備</th><th>類別</th><th>年用電（度）</th><th>占比</th><th>累計</th><th>年電費（萬元）</th><th>判定</th></tr>`+
+   rows.map((r,i)=>`<tr${r.isSEU?' style="background:#fdf3e0"':''}><td>${i+1}</td><td>${esc(r.n||'（未命名）')}</td><td>${esc(r.c||'—')}</td><td style="text-align:right">${fmt(r.kwh)}</td><td style="text-align:right">${fmt(r.pct,1)}%</td><td style="text-align:right">${fmt(r.cum,1)}%</td><td style="text-align:right">${fmt(r.kwh*price/10000,1)}</td><td>${r.isSEU?'<b style="color:#b7791f">SEU</b>':''}${r.c==='空壓系統'?' <a href="../compressors/" target="_blank">空壓節能評估 →</a>':''}</td></tr>`).join('')+`</table>`;
+  h+=barChart(rows.slice(0,10));
+  h+=`<div class="result">前 <b>${seuN.length}</b> 項設備約占估算總用電的 <b>${fmt(seuN[seuN.length-1].cum,1)}%</b>，建議列為 SEU 優先管理：${seuN.map(r=>esc(r.n||'（未命名）')).join('、')}。每項 SEU 請指定負責人，並找出影響其耗電的操作參數（壓力、溫度設定、運轉台數、待機時間）。</div>`;
+  $('seuOut').innerHTML=h;
+}
+function barChart(rows){
+  if(!rows.length)return'';
+  const max=rows[0].kwh,W=640,rh=26,H=rows.length*rh+10;
+  let g='';rows.forEach((r,i)=>{const w=Math.max(2,(W-260)*r.kwh/max),y=5+i*rh;
+    g+=`<text x="150" y="${y+16}" text-anchor="end" font-size="12" fill="#1f2d3d">${esc((r.n||'（未命名）').slice(0,12))}</text>
+    <rect x="158" y="${y+4}" width="${w}" height="16" rx="3" fill="${r.isSEU?'#b7791f':'#9fb3c4'}"/>
+    <text x="${164+w}" y="${y+16}" font-size="11" fill="#6b7a8d">${fmt(r.pct,1)}%</text>`;});
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:680px;display:block;margin:10px 0" role="img" aria-label="設備年用電占比">${g}</svg>`;
+}
+
+/* ===== EnPI ===== */
+const MON=['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'];
+function renderEn(){
+  if(en.length!==12)en=MON.map(()=>({k:'',p:''}));
+  const u=esc($('en-unit').value||'單位');
+  $('enTbl').innerHTML=`<tr><th>月份</th>${MON.map(m=>`<th>${m}</th>`).join('')}</tr>
+   <tr><td style="white-space:nowrap">用電（度）</td>${en.map((r,i)=>`<td><input type="number" value="${esc(r.k)}" oninput="en[${i}].k=this.value;calcEnPI();saveAll()" style="min-width:78px"></td>`).join('')}</tr>
+   <tr><td style="white-space:nowrap">產量（${u}）</td>${en.map((r,i)=>`<td><input type="number" value="${esc(r.p)}" oninput="en[${i}].p=this.value;calcEnPI();saveAll()" style="min-width:78px"></td>`).join('')}</tr>`;
+  calcEnPI();
+}
+function sampleEnPI(){
+  if(en.some(r=>r.k||r.p)&&!confirm('範例會取代目前的數據，確定嗎？'))return;
+  const P=[820,760,900,880,940,910,860,930,950,980,1000,960];
+  en=P.map((p,i)=>({k:Math.round(60000+170*p+[3,-2,1,4,6,9,12,10,5,-1,-3,-4][i]*1500),p}));
+  $('en-unit').value='噸';$('en-year').value=$('en-year').value||'2025';
+  $('cp-m').value=9;$('cp-kwh').value=2010000;$('cp-out').value=9200;
+  renderEn();saveAll();
+}
+function enCalc(){
+  const pts=en.map((r,i)=>({m:MON[i],k:num(r.k),p:num(r.p)})).filter(r=>r.k>0&&r.p>0);
+  if(pts.length<6)return {n:pts.length};
+  const n=pts.length,mx=pts.reduce((s,r)=>s+r.p,0)/n,my=pts.reduce((s,r)=>s+r.k,0)/n;
+  let sxy=0,sxx=0,syy=0;pts.forEach(r=>{sxy+=(r.p-mx)*(r.k-my);sxx+=(r.p-mx)**2;syy+=(r.k-my)**2;});
+  const b=sxx?sxy/sxx:0,a=my-b*mx,r2=(sxx&&syy)?(sxy*sxy)/(sxx*syy):0;
+  const sec=pts.map(r=>({...r,sec:r.k/r.p}));
+  const totK=pts.reduce((s,r)=>s+r.k,0),totP=pts.reduce((s,r)=>s+r.p,0);
+  const out={n,a,b,r2,sec,avgSec:totK/totP,totK,totP,baseShare:a*n/totK};
+  const m=num($('cp-m').value),ck=num($('cp-kwh').value),cpo=num($('cp-out').value);
+  if(m>0&&ck>0&&cpo>0){const exp=a*m+b*cpo;out.cp={m,ck,cpo,exp,save:exp-ck,savePct:(exp-ck)/exp*100,sec:ck/cpo,secChg:(ck/cpo-out.avgSec)/out.avgSec*100,rawChg:(ck/m-totK/n)/(totK/n)*100};}
+  return out;
+}
+function calcEnPI(){
+  const u=$('en-unit').value||'單位',e=enCalc();
+  if(!e.a&&e.a!==0){$('enModel').innerHTML=`<p class="hint" style="margin-top:8px">至少填入 6 個月的用電與產量（目前 ${e.n} 個月），才能建立基線模型。也可以先按「帶入範例數據」。</p>`;$('enCompare').innerHTML='';return;}
+  let h=`<h3>基線模型（EnB）</h3>
+  <div class="result">用電（度）＝ <b>${fmt(e.a)}</b> ＋ <b>${fmt(e.b,1)}</b> × 產量（${esc(u)}）｜判定係數 R² ＝ <b>${fmt(e.r2,2)}</b></div>
+  <ul class="tight" style="font-size:.85rem">
+   <li><b>固定用電</b>：不論產量多少，每月約 ${fmt(e.a)} 度（占基準期用電約 ${fmt(e.baseShare*100)}%），通常來自照明、空調、空壓洩漏、待機與公用設備，是最容易下手的改善區。</li>
+   <li><b>變動用電</b>：每多生產 1 ${esc(u)}，約多用 ${fmt(e.b,1)} 度。</li>
+   <li><b>基準期平均單位能耗</b>：${fmt(e.avgSec,1)} 度／${esc(u)}。</li>
+   <li>${e.r2>=0.75?'R² 達 0.75 以上，產量可以解釋大部分用電變化，模型可作為初步基線。':e.r2>=0.5?'R² 介於 0.5–0.75，產量只能解釋部分用電變化，建議再檢討外氣溫度、產品組合等變數。':'R² 低於 0.5，用電與產量關係不明顯，可能受天候、產品組合或固定負載影響較大，這個模型不宜直接當基線，建議加入其他變數或改用設備層級指標。'}</li></ul>`;
+  h+=secChart(e.sec,u);
+  $('enModel').innerHTML=h;
+  if(e.cp){const c=e.cp;
+    $('enCompare').innerHTML=`<table style="margin-top:10px"><tr><th>項目</th><th>數值</th><th>說明</th></tr>
+     <tr><td>比較期實際用電</td><td style="text-align:right">${fmt(c.ck)} 度</td><td>電費單實績</td></tr>
+     <tr><td>依基線模型預估用電</td><td style="text-align:right">${fmt(c.exp)} 度</td><td>以比較期的月數與產量代入模型</td></tr>
+     <tr><td><b>排除產量影響後的節能量</b></td><td style="text-align:right"><b style="color:${c.save>=0?'#1a7a4f':'#c0392b'}">${fmt(c.save)} 度（${fmt(c.savePct,1)}%）</b></td><td>${c.save>=0?'實際用電低於預估，能源績效有改善':'實際用電高於預估，能源績效變差，建議檢查 SEU 運轉狀況'}</td></tr>
+     <tr><td>比較期單位能耗</td><td style="text-align:right">${fmt(c.sec,1)} 度／${esc(u)}</td><td>相較基準期 ${c.secChg>=0?'增加':'下降'} ${fmt(Math.abs(c.secChg),1)}%</td></tr>
+     <tr><td>月平均總用電變化</td><td style="text-align:right">${c.rawChg>=0?'＋':'－'}${fmt(Math.abs(c.rawChg),1)}%</td><td>只看總用電的結論，可能與上面相反</td></tr></table>
+     <div class="result ${c.save>=0?'':'amber'}">${c.rawChg>0&&c.save>0?`總用電雖然增加 ${fmt(c.rawChg,1)}%，但排除產量影響後實際節省約 ${fmt(c.savePct,1)}%，代表能源效率是改善的。這正是只看電費單會誤判的情況。`:c.save>=0?`排除產量影響後節省約 ${fmt(c.savePct,1)}%，約 NT$${fmt(c.save*num($('seu-price').value)/10000,1)} 萬元、${fmt(c.save*num($('seu-ef').value)/1000,1)} 噸 CO₂e。`:`排除產量影響後多用約 ${fmt(Math.abs(c.savePct),1)}%，建議逐月比對實績與預估，找出偏差最大的月份與原因。`}</div>
+     <p class="hint">此為簡化的單一變數迴歸試算，正式的能源績效驗證應依 ISO 50006／50015 的方法，並確認數據品質。</p>`;
+  }else $('enCompare').innerHTML='<p class="hint" style="margin-top:6px">填入比較期資料，即可算出排除產量影響後的節能量。</p>';
+}
+function secChart(sec,u){
+  const W=640,H=200,pl=50,pr=12,pt=14,pb=30,vals=sec.map(r=>r.sec),mn=Math.min(...vals)*0.95,mx=Math.max(...vals)*1.05;
+  const x=i=>pl+(W-pl-pr)*(sec.length===1?0.5:i/(sec.length-1)),y=v=>pt+(H-pt-pb)*(1-(v-mn)/(mx-mn||1));
+  let g=`<line x1="${pl}" y1="${H-pb}" x2="${W-pr}" y2="${H-pb}" stroke="#dde5ec"/>`;
+  [0,0.5,1].forEach(f=>{const v=mn+(mx-mn)*f;g+=`<text x="${pl-6}" y="${y(v)+4}" text-anchor="end" font-size="10" fill="#6b7a8d">${fmt(v,0)}</text><line x1="${pl}" y1="${y(v)}" x2="${W-pr}" y2="${y(v)}" stroke="#eef2f5"/>`;});
+  g+=`<polyline points="${sec.map((r,i)=>x(i)+','+y(r.sec)).join(' ')}" fill="none" stroke="#6b46a8" stroke-width="2"/>`;
+  sec.forEach((r,i)=>{g+=`<circle cx="${x(i)}" cy="${y(r.sec)}" r="3.5" fill="#6b46a8"/><text x="${x(i)}" y="${H-10}" text-anchor="middle" font-size="10" fill="#6b7a8d">${r.m}</text>`;});
+  return `<h3>每月單位能耗（度／${esc(u)}）</h3><svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:680px;display:block" role="img" aria-label="每月單位能耗趨勢">${g}</svg>`;
+}
+
+/* ===== 計分與結果 ===== */
+function calc(){
+  const agg=list=>{let s=0,m=0,n=0;list.forEach(q=>{const v=ans[q.id];if(v===undefined||v==='na')return;s+=v;m+=4;n++;});return {s,m,n,pct:m?Math.round(s/m*100):null};};
+  const by={};DIM.forEach(d=>by[d.k]=agg(Q.filter(q=>q.s===d.k)));
+  return {by,tot:agg(Q)};
+}
+function lvOf(p){let l=LV[0];LV.forEach(x=>{if(p>=x.min)l=x;});return l;}
+function radarSVG(c){
+  const cx=160,cy=150,R=110,n=DIM.length,pt=(i,r)=>{const a=-Math.PI/2+i*2*Math.PI/n;return [cx+r*Math.cos(a),cy+r*Math.sin(a)];};
+  let g='';
+  [0.25,0.5,0.75,1].forEach(f=>{g+=`<polygon points="${DIM.map((d,i)=>pt(i,R*f).join(',')).join(' ')}" fill="none" stroke="#dde5ec"/>`;});
+  DIM.forEach((d,i)=>{const [x,y]=pt(i,R);g+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#dde5ec"/>`;
+    const [lx,ly]=pt(i,R+22),v=c.by[d.k].pct;
+    g+=`<text x="${lx}" y="${ly}" text-anchor="middle" font-size="12" fill="${d.c}" font-weight="700">${d.n}</text><text x="${lx}" y="${ly+14}" text-anchor="middle" font-size="11" fill="#6b7a8d">${v==null?'—':v+'%'}</text>`;});
+  g+=`<polygon points="${DIM.map((d,i)=>pt(i,R*((c.by[d.k].pct||0)/100)).join(',')).join(' ')}" fill="rgba(26,122,79,.22)" stroke="#1a7a4f" stroke-width="2"/>`;
+  DIM.forEach((d,i)=>{const [x,y]=pt(i,R*((c.by[d.k].pct||0)/100));g+=`<circle cx="${x}" cy="${y}" r="3.5" fill="${d.c}"/>`;});
+  return `<svg viewBox="0 0 320 310" width="100%" style="max-width:360px;display:block;margin:auto" role="img" aria-label="五大面向雷達圖">${g}</svg>`;
+}
+const barRow=(l,p,c)=>`<div class="brow"><div>${l}</div><div class="bar"><div style="width:${p||0}%;background:${c}"></div></div><div style="text-align:right">${p==null?'—':p+'%'}</div></div>`;
+const scoreTxt=v=>v===undefined?'':(v==='na'?'N/A':v);
+
+function buildReport(){
+  const c=calc(),comp=$('c-name').value||'（未填公司名稱）';
+  const meta=[['產業',$('c-ind').value],['範圍',$('c-scope').value],['日期',$('c-date').value],['動機',$('c-driver').value],['既有系統',$('c-sys').value]].filter(x=>x[1]).map(x=>`${x[0]}：${esc(x[1])}`).join('｜');
+  let h=`<h2>${esc(comp)}｜能源管理導入準備度</h2>${meta?`<p class="hint">${meta}</p>`:''}`;
+  const S=seuCalc(),E=enCalc(),u=$('en-unit').value||'單位';
+  if(!c.tot.n){$('repOut').innerHTML=h+`<div class="result amber">尚未作答。請先到「② 準備度自評」完成評分。</div>`;window.lastCalc=null;return;}
+  const lv=lvOf(c.tot.pct);
+  h+=`<div class="big" style="margin:8px 0"><div class="score">${c.tot.pct}%</div><div><span class="level" style="background:${lv.bg};color:${lv.c}">${lv.g}｜${lv.n}</span><div class="hint" style="margin-top:4px">已評 ${c.tot.n} / ${Q.length} 題（N/A 與未作答不計分）｜平均每題 ${(c.tot.s/c.tot.n).toFixed(1)} 分</div></div></div>
+  <p class="hint">分數代表成熟度，不是考試分數：3 分＝已制度化，4 分＝持續改善並可提出佐證。60% 以上即代表多數項目已制度化（良）；80% 以上需多數項目能以數據證明持續改善（優）。</p>
+  <table style="max-width:520px"><tr><th>分數</th><th>等級</th><th>意義</th></tr>${[...LV].reverse().map(x=>`<tr${x===lv?` style="background:${x.bg};font-weight:700"`:''}><td>${x.min}%${x.min===80?'以上':'–'+(x.min+19)+'%'}</td><td>${x.g}</td><td>${x.n.split('｜')[1]}</td></tr>`).join('')}</table>
+  <div class="result">${lv.d}</div>`;
+  h+=`<div class="chartwrap"><div>${radarSVG(c)}</div><div><h3>五大面向得分</h3>${DIM.map(d=>barRow(d.n,c.by[d.k].pct,d.c)).join('')}<p class="hint">面向依導入順序排列；前面面向分數偏低時，後面面向通常也難以落實。</p></div></div>`;
+  const sc=DIM.filter(d=>c.by[d.k].pct!=null).sort((a,b)=>c.by[a.k].pct-c.by[b.k].pct);
+  if(sc.length>1)h+=`<div class="result amber"><b>優先面向：${sc[0].n}（${c.by[sc[0].k].pct}%）</b>｜相對優勢：${sc[sc.length-1].n}（${c.by[sc[sc.length-1].k].pct}%）。</div>`;
+  const gaps=Q.filter(q=>typeof ans[q.id]==='number'&&ans[q.id]<=1).sort((a,b)=>ans[a.id]-ans[b.id]||Q.indexOf(a)-Q.indexOf(b));
+  h+=`<h3>優先改善清單（0–1 分項目，共 ${gaps.length} 項）</h3>`+(gaps.length?gaps.map(q=>`<div class="gap"><b>${q.id} ${q.t}</b>（目前 ${ans[q.id]} 分｜條文 ${q.cl}）<div class="fx">→ ${q.fix}</div></div>`).join(''):`<p class="hint">沒有 0–1 分的項目，可從 2 分項目挑選擴大推行。</p>`);
+  const un=Q.filter(q=>ans[q.id]===undefined);if(un.length)h+=`<p class="hint">尚未作答：${un.map(q=>q.id).join('、')}</p>`;
+
+  let seuTxt='—',enTxt='—';
+  if(S.rows.length){const sn=S.rows.filter(r=>r.isSEU);seuTxt=sn.map(r=>`${r.n||'（未命名）'} ${fmt(r.pct,1)}%`).join('、');
+    h+=`<h3>SEU 篩選摘要</h3><p style="font-size:.86rem">估算年用電 ${fmt(S.tot)} 度（約 NT$${fmt(S.tot*S.price/10000,1)} 萬、${fmt(S.tot*S.ef/1000,1)} 噸 CO₂e）。建議列為 SEU：<b>${esc(seuTxt)}</b>。</p>${barChart(S.rows.slice(0,10))}`;}
+  if(E.a!==undefined){enTxt=`基準期 ${fmt(E.avgSec,1)} 度/${u}，R² ${fmt(E.r2,2)}`+(E.cp?`；比較期排除產量影響${E.cp.save>=0?'節能':'多用'} ${fmt(Math.abs(E.cp.savePct),1)}%`:'');
+    h+=`<h3>EnB／EnPI 摘要</h3><p style="font-size:.86rem">基線模型：用電 ＝ ${fmt(E.a)} ＋ ${fmt(E.b,1)} × 產量（R² ${fmt(E.r2,2)}）｜基準期單位能耗 ${fmt(E.avgSec,1)} 度／${esc(u)}${E.cp?`｜比較期單位能耗 ${fmt(E.cp.sec,1)} 度／${esc(u)}，排除產量影響後${E.cp.save>=0?'節省':'多用'} ${fmt(Math.abs(E.cp.save))} 度（${fmt(Math.abs(E.cp.savePct),1)}%）`:''}。</p>`;}
+
+  h+=`<div class="pb"></div><h3>現場規劃討論表</h3><p class="hint">列印後可於現場逐題討論，填寫改善構想、負責單位與期限。</p>
+  <table class="disc"><tr><th style="width:44px">編號</th><th>檢核項目</th><th style="width:56px">條文</th><th style="width:44px">分數</th><th>現況說明／佐證</th><th class="w">改善構想</th><th style="width:70px">負責單位</th><th style="width:60px">期限</th></tr>`;
+  DIM.forEach(d=>{h+=`<tr><td colspan="8" style="background:${d.c};color:#fff;font-weight:700">${d.n}（${c.by[d.k].pct==null?'—':c.by[d.k].pct+'%'}）</td></tr>`;
+    Q.filter(q=>q.s===d.k).forEach(q=>h+=`<tr><td>${q.id}</td><td><b>${q.t}</b><br><span class="hint">${q.d}</span></td><td>${q.cl}</td><td style="text-align:center">${scoreTxt(ans[q.id])}</td><td>${esc(notes[q.id]||'')}</td><td></td><td></td><td></td></tr>`);});
+  h+=`</table><p class="src">架構依 ISO 50001:2018 能源管理系統條文整理；本結果為內部自我檢核與試算，不代表符合性驗證結論。</p>`;
+  $('repOut').innerHTML=h;
+  window.lastCalc={comp,pct:c.tot.pct,lv:lv.g+'｜'+lv.n,by:Object.fromEntries(DIM.map(d=>[d.n,c.by[d.k].pct])),gaps:gaps.map(q=>q.id).join('、'),seu:seuTxt,enpi:enTxt};
+}
+
+function exportCSV(){
+  const rows=[['面向','編號','檢核項目','檢核重點','ISO 50001 條文','分數','現況說明／佐證','改善建議','改善構想','負責單位','期限']];
+  Q.forEach(q=>rows.push([DIM.find(d=>d.k===q.s).n,q.id,q.t,q.d,q.cl,scoreTxt(ans[q.id]),notes[q.id]||'',q.fix,'','','']));
+  const S=seuCalc();
+  if(S.rows.length){rows.push([]);rows.push(['SEU 篩選','排序','設備','類別','年用電（度）','占比%','累計%','SEU']);
+    S.rows.forEach((r,i)=>rows.push(['',i+1,r.n,r.c,Math.round(r.kwh),r.pct.toFixed(1),r.cum.toFixed(1),r.isSEU?'SEU':'']));}
+  const csv='﻿'+rows.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(',')).join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+  a.download=`ISO50001自評討論表_${($('c-name').value||'公司').replace(/[\\/:*?"<>|]/g,'')}.csv`;a.click();
+}
+
+/* ===== 送出結果給顧問（CRM 收單）===== */
+const LEAD_ENDPOINT='https://script.google.com/macros/s/AKfycbzHVU7fq2p3ej9aW1fyjBqXqrXLYyO0BZJi_VJvP9cWd_EThHQNcrJHentwnAfnA8od/exec';
+function submitLead(){
+  const name=$('lead-name').value.trim(),company=$('lead-company').value.trim(),phone=$('lead-phone').value.trim(),email=$('lead-email').value.trim();
+  const consent=$('lead-consent').checked,msg=$('lead-msg'),btn=$('lead-submit');
+  if(!name||!company||!phone){msg.className='lead-msg err';msg.textContent='請填寫姓名、公司/單位與聯絡電話。';return;}
+  if(!consent){msg.className='lead-msg err';msg.textContent='請先勾選個資同意聲明，再送出。';return;}
+  buildReport();const d=window.lastCalc;
+  if(!d){msg.className='lead-msg err';msg.textContent='請先完成自評再送出。';return;}
+  btn.disabled=true;btn.textContent='傳送中…';msg.className='lead-msg';msg.textContent='';
+  const byTxt=Object.entries(d.by).map(([k,v])=>`${k} ${v==null?'—':v+'%'}`).join('｜');
+  const summaryText=`【ISO 50001 能源管理導入準備度自評】\n公司：${d.comp}\n總分：${d.pct}%（${d.lv}）\n${byTxt}\n優先改善：${d.gaps||'—'}\nSEU：${d.seu}\nEnPI：${d.enpi}\n—\n本結果為自評工具產出，僅供初步盤點參考。`;
+  fetch(LEAD_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},
+    body:JSON.stringify({tool:'ISO 50001 能源管理導入準備度自評',company,name,phone,email,area:d.comp,score:`能源管理準備度 ${d.pct}%（${d.lv}）`,summary:summaryText,consent})
+  }).then(()=>{msg.className='lead-msg ok';msg.textContent='✓ 已送出！顧問將於一個工作天內與您聯繫，感謝您的填寫。';btn.textContent='已送出';})
+  .catch(()=>{msg.className='lead-msg err';msg.textContent='送出時發生問題，請改用 Email（chalotte@gmail.com）或 LINE 官方帳號與顧問聯繫。';btn.disabled=false;btn.textContent='送出結果給顧問';});
+}
+
+/* ===== 指引 ===== */
+const REF=[
+{t:"ISO 50001 是什麼？跟單次節能專案有什麼不同？",h:`<ul class="tight">
+<li>ISO 50001 是國際通用的能源管理系統標準，適用任何規模與產業，可申請第三方驗證。</li>
+<li>單次節能專案（換馬達、換燈具）容易在完工後失去追蹤，人員異動或操作習慣回復後，成效就慢慢消失。</li>
+<li>ISO 50001 的重點是建立機制：有人負責、有數據基線、有指標追蹤、有定期檢討，讓節能成果留得住、可以複製。</li></ul>`},
+{t:"第 4–10 章怎麼對應 PDCA？",h:`<table><tr><th>階段</th><th>條文</th><th>要回答的問題</th></tr>
+<tr><td>Plan</td><td>4 組織背景、5 領導、6 規劃</td><td>管哪些範圍？誰負責？最耗能的是什麼？目標是多少？</td></tr>
+<tr><td>Do</td><td>7 支援、8 運作</td><td>人力、預算、能力夠嗎？SOP、採購、設計怎麼落實？</td></tr>
+<tr><td>Check</td><td>9 績效評估</td><td>EnPI 有沒有改善？內稽與管理審查發現什麼？</td></tr>
+<tr><td>Act</td><td>10 改善</td><td>異常的根本原因是什麼？如何避免再發生？</td></tr></table>`},
+{t:"能源審查怎麼做？（六個步驟）",h:`<ol class="tight" style="padding-left:20px">
+<li><b>界定邊界</b>：確定要審查的廠區、建物、產線與公用設施。</li>
+<li><b>盤點能源</b>：列出電力、天然氣、燃油、蒸汽等所有能源種類與來源。</li>
+<li><b>分析用量</b>：對照帳單、產量與設備運轉時數，看出用量趨勢與流向。</li>
+<li><b>鑑別 SEU</b>：找出占比高或改善潛力大的設備與系統。</li>
+<li><b>找出變數</b>：產量、外氣溫度、產品組合、班別如何影響用量。</li>
+<li><b>排序機會</b>：綜合節能量、投資、回收年限、可行性與風險排出優先順序。</li></ol>`},
+{t:"沒有分項電表怎麼辦？",h:`<ul class="tight">
+<li>這是多數中小企業的常態，不必等電表裝齊才開始。</li>
+<li><b>只有總表</b>：用銘牌功率 × 運轉時數 × 負載率估算各設備用電（本工具 SEU 頁）。</li>
+<li><b>缺運轉時數</b>：從操作日誌、生產排程、交接紀錄推估。</li>
+<li><b>想知道實際效率</b>：租借可攜式電力分析儀，對 SEU 做 1–2 週短期量測。</li>
+<li><b>長期</b>：優先在 SEU 增設固定電表，再逐步串接監控系統。</li></ul>`},
+{t:"EnB 與 EnPI 為什麼重要？",h:`<ul class="tight">
+<li><b>EnB（能源基線）</b>是改善前的比較起點，通常取一個完整年度。</li>
+<li><b>EnPI（能源績效指標）</b>是衡量能效的尺，例如每噸產品用電。</li>
+<li>只比總用電會被產量、天氣誤導：產量增加 20%、用電增加 10%，其實效率是變好的。</li>
+<li>用基線模型算出「如果維持原本效率，應該用多少電」，再跟實際用電比，差額才是真正的節能量。</li></ul>`},
+{t:"怎麼讓主管支持？換成經營語言",h:`<table><tr><th>技術說法</th><th>經營說法</th></tr>
+<tr><td>我們要裝電表</td><td>找出前三大耗電設備，鎖定每年 ○○ 萬元的改善機會</td></tr>
+<tr><td>全廠要節能</td><td>預估每年可降低電費 ○○ 萬元、減碳 ○○ 噸</td></tr>
+<tr><td>設備要換新</td><td>投資 ○○ 萬元，回收年限 ○ 年</td></tr>
+<tr><td>要導入 ISO 50001</td><td>強化成本控制，並滿足客戶與碳費的要求</td></tr></table>`},
+{t:"已有 ISO 9001／14001，要重做一套嗎？",h:`<ul class="tight">
+<li>不需要。ISO 50001 與 9001、14001 採相同的高階結構，文件管制、內部稽核、管理審查、矯正措施都可以共用。</li>
+<li>14001 的重大環境考量面可以延伸到能源使用；能源數據也直接是 ISO 14064-1 溫室氣體盤查的活動數據。</li>
+<li>內部稽核與管理審查合併辦理，可大幅降低導入負擔。</li></ul>`}
+];
+function renderRef(){
+  $('refList').innerHTML=REF.map(r=>`<details><summary>${r.t}</summary><div class="body">${r.h}</div></details>`).join('')+
+  `<div class="card src">延伸工具：<a href="../compressors/">空壓節能評估</a>（SEU 常見第一名）｜<a href="carbon-inventory.html">碳盤查平台</a>（能源數據即範疇一、二活動數據）｜<a href="iso59004-check.html">ISO 59004 循環經濟自評</a><br>
+  參考標準：ISO 50001:2018 Energy management systems — Requirements with guidance for use（<a href="https://www.iso.org/standard/69426.html">iso.org</a>）；ISO 50006（EnB／EnPI）、ISO 50015（能源績效量測與驗證）</div>`;
+}
+
+/* ===== 儲存 ===== */
+const KEY='iso50001-check-v1',FIELDS=['c-name','c-ind','c-scope','c-date','c-driver','c-sys','seu-price','seu-ef','seu-bill','en-unit','en-year','cp-m','cp-kwh','cp-out'];
+function saveAll(){try{localStorage.setItem(KEY,JSON.stringify({f:Object.fromEntries(FIELDS.map(i=>[i,$(i).value])),ans,notes,seu,en}));}catch(e){}}
+function loadAll(){
+  try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(!d)return;
+    FIELDS.forEach(i=>{if(d.f&&d.f[i]!==undefined&&d.f[i]!=='')$(i).value=d.f[i];});ans=d.ans||{};notes=d.notes||{};seu=d.seu||[];en=d.en||[];}catch(e){}
+}
+function resetAll(){if(!confirm('確定清除全部資料（含 SEU 與 EnPI）？'))return;try{localStorage.removeItem(KEY);}catch(e){}location.reload();}
+['c-name','c-ind','c-scope','c-date','c-driver','c-sys'].forEach(i=>{$(i).addEventListener('input',saveAll);$(i).addEventListener('change',saveAll);});
+loadAll();
+if(!$('c-date').value)$('c-date').value=new Date().toISOString().slice(0,10);
+renderIntro();renderQs();renderSEU();renderEn();renderRef();
+</script>
+</body>
+</html>
